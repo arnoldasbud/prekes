@@ -13,6 +13,8 @@ Rikiuok prekes lentynose – 3 vienodos dingsta (Goods Sort / Skewer Jam mechani
 
 **Netyčinis uždarymas.** Nebaigtas lygis išsaugomas po kiekvieno ėjimo – jei žaidimas užsidaro, pagrindiniame meniu spausk „▶ Tęsti“. Android „atgal“ braukimas nuo ekrano krašto žaidžiant atidaro pauzę, o atidarytame lange jį uždaro; pagrindiniame meniu išeinama tik antru braukimu iš eilės.
 
+**Progreso kopija.** Progresas saugomas tik telefono naršyklėje, todėl nustatymuose („💾 Progreso kopija“) jį galima nusiųsti sau kaip tekstą su kodu ir vėliau iš jo viską atkurti – taip pat ir kitame telefone. Prieš atkuriant parodoma, kas yra dabar ir kas kopijoje, o po atkūrimo galima grąžinti, kas buvo. Kodo formatas `#prekes1#…#` bendras visiems žaidimams ir aprašytas `index.html` prie „PROGRESO KOPIJA KODU“.
+
 Žaidimas – vienas `index.html` failas. Keičiant žaidimą padidink `VERSION` faile `index.html` ir `version.json` – įdiegtas žaidimas pasiūlys atnaujinti.
 
 Testo režimo slaptažodis: `prekes`.

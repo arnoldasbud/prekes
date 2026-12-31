@@ -224,7 +224,7 @@ body.hurry #board{animation:hurry 1s infinite alternate}@keyframes hurry{from{bo
 .mplay{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:12px 14px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.55));display:flex;justify-content:center;pointer-events:none}
 .mplay button{pointer-events:auto;border-radius:18px;padding:12px 34px;font-size:21px;font-weight:700;color:#fff;background:linear-gradient(#4ade80,#16a34a);border:3px solid #fff;box-shadow:0 5px 0 #14532d,0 10px 20px rgba(0,0,0,.4);text-shadow:0 2px 0 #14532d;animation:btnp 1.2s ease-in-out infinite}
 /* ================= PAGRINDINIS MENIU ================= */
-#home{position:fixed;inset:0;z-index:29;display:none;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(130% 85% at 50% 0%,#c4b5fd 0,#8b5cf6 30%,#5b21b6 65%,#1e1b4b 100%)}
+#home{position:fixed;inset:0;z-index:28;display:none;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(130% 85% at 50% 0%,#c4b5fd 0,#8b5cf6 30%,#5b21b6 65%,#1e1b4b 100%)}
 #home.show{display:flex}
 #home::before{content:'';position:absolute;left:50%;top:30%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(rgba(255,255,255,.1) 0 8deg,transparent 8deg 16deg);animation:spin 80s linear infinite}
 .hfl{position:absolute;bottom:-80px;opacity:.3;animation:floatUp linear infinite;font-size:34px;pointer-events:none}
@@ -332,6 +332,13 @@ body{-webkit-touch-callout:none}
 .ord.wait{opacity:.8;filter:saturate(.75)}
 .ord.done::before{display:none}
 #orders{padding-top:10px}
+/* ===== progreso kopija ===== */
+.kbox{display:block;flex:none;width:100%;height:105px;resize:none;margin:0;padding:8px 10px;border:2px solid #cbd5e1;border-radius:12px;background:#fff;color:#64748b;font:500 13px/17px var(--font);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;touch-action:auto}
+.kbox:focus{outline:0;border-color:#60a5fa}@media(max-height:700px){.kbox{height:71px}}
+.card p.kmsg{font-size:13px;font-weight:600}.kmsg:empty{display:none}.card p.kmsg.ok{color:#15803d}.card p.kmsg.bad{color:#dc2626}
+.ktab{display:grid;grid-template-columns:auto 1fr 1fr;background:#e2e8f0;border-radius:14px;padding:4px 12px;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.ktab>*{padding:5px 0;border-top:1px solid #cbd5e1;font-weight:600;color:#475569}.ktab>:nth-child(3n+1){text-align:left;font-weight:500}.ktab>:nth-child(-n+3){border:0;font-size:12px;font-weight:600;color:#64748b}
+.ktab .up{color:#15803d}.ktab .dn{color:#dc2626}
 </style>
 </head>
 <body class="w0">
@@ -692,9 +699,9 @@ class Game{
 </script>
 <script>
 /* ===================== VALDYMAS ===================== */
-const VERSION='1.6.3';   // ⚠️ keičiant žaidimą – padidinti čia ir version.json
+const VERSION='1.7.0';   // ⚠️ keičiant žaidimą – padidinti čia ir version.json
 const $=id=>document.getElementById(id);
-const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){if(!this.off)try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){if(!this.off)try{localStorage.removeItem(k)}catch(e){}}};
 let unlocked=store.get('prekes.unlocked',1),level=Math.min(unlocked,MAXL),best=store.get('prekes.stars',{});
 let game=null,gen=0,curWorld=null,busy=false,sel=null,hintMv=null;const ANIM={adv:new Set(),drop:null,thaw:new Set(),unl:new Set(),rev:new Set(),spoil:new Set(),intro:false,n:0,needR:false};
 const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
@@ -1250,8 +1257,8 @@ function openPause(){if(!game)return;PZ.on=true;handHide();$('menu').classList.r
   $('psn').onclick=()=>{const on=AU.on.s||AU.on.m;AU.on.s=AU.on.m=on?0:1;auApply();$('psn').textContent=AU.on.s||AU.on.m?'🔊 Garsas':'🔇 Be garso'}}
 $('pause').onclick=openPause;
 setInterval(()=>{if(PZ.on&&!$('overlay').classList.contains('show')&&!$('menu').classList.contains('show'))PZ.on=false},200);
-function openSettings(){showCard(`<div class="ribbon blue">Nustatymai</div><div class="pm"><button id="tm">🎵 ${AU.on.m?'Muzika: įjungta':'Muzika: išjungta'}</button><button id="ts">🔔 ${AU.on.s?'Garsai: įjungti':'Garsai: išjungti'}</button><button id="tv">📳 ${SET.vib?'Vibracija: įjungta':'Vibracija: išjungta'}</button><button id="tt">🧪 Testo režimas: ${testMode?'įjungtas':'išjungtas'}</button><button id="cu">🔄 Tikrinti atnaujinimus</button><button id="rs" class="danger">🗑️ Anuliuoti progresą</button><button id="sb">← Atgal</button></div><p id="cus" style="font-size:14px;min-height:0"></p><div class="ver" style="color:#64748b">Versija ${VERSION}${UPD.latest&&verCmp(UPD.latest,VERSION)>0?' · yra nauja: '+UPD.latest:''}</div>`);
-  $('cu').onclick=()=>checkUpdate(true);$('sb').onclick=()=>HOME.on?closeCard():openPause();
+function openSettings(){showCard(`<div class="ribbon blue">Nustatymai</div><div class="pm"><button id="tm">🎵 ${AU.on.m?'Muzika: įjungta':'Muzika: išjungta'}</button><button id="ts">🔔 ${AU.on.s?'Garsai: įjungti':'Garsai: išjungti'}</button><button id="tv">📳 ${SET.vib?'Vibracija: įjungta':'Vibracija: išjungta'}</button><button id="tt">🧪 Testo režimas: ${testMode?'įjungtas':'išjungtas'}</button><button id="cu">🔄 Tikrinti atnaujinimus</button><button id="kop">💾 Progreso kopija</button><button id="rs" class="danger">🗑️ Anuliuoti progresą</button><button id="sb">← Atgal</button></div><p id="cus" style="font-size:14px;min-height:0"></p><div class="ver" style="color:#64748b">Versija ${VERSION}${UPD.latest&&verCmp(UPD.latest,VERSION)>0?' · yra nauja: '+UPD.latest:''}</div>`);
+  $('cu').onclick=()=>checkUpdate(true);$('kop').onclick=openCopy;$('sb').onclick=()=>HOME.on?closeCard():openPause();
   $('tm').onclick=()=>{AU.on.m=AU.on.m?0:1;auApply();openSettings()};
   $('ts').onclick=()=>{AU.on.s=AU.on.s?0:1;auApply();sfx('click');openSettings()};
   $('tv').onclick=()=>{SET.vib=SET.vib?0:1;store.set('prekes.vib',SET.vib);buzz(40);openSettings()};
@@ -1266,6 +1273,73 @@ function openSettings(){showCard(`<div class="ribbon blue">Nustatymai</div><div 
     const ok=()=>{if($('tpw').value.trim().toLowerCase()==='prekes'){closeCard();setTest(1);toast('🧪 Testo režimas įjungtas','Visi lygiai atrakinti')}else{$('tpe').textContent='Neteisingas slaptažodis';$('tpw').select()}};
     $('tok').onclick=ok;$('tpw').onkeydown=e=>{if(e.key==='Enter')ok()};$('tno').onclick=closeCard;setTimeout(()=>$('tpw').focus(),50)}}
 $('lvlBtn').onclick=()=>{PZ.on=true;openMenu()};
+/* ===================== PROGRESO KOPIJA KODU ===================== */
+// Formatas bendras visiems žaidimams: #<žaidimas>1#<base64>#, kur 1 – formato versija. Base64 viduje: [0] – 0 paprastas JSON arba 1 suspaustas (deflate-raw), [1–4] – JSON baitų CRC32,
+// toliau – JSON {t: kada padaryta, v: žaidimo versija, d: {raktas be priešdėlio: reikšmė}}. Kode nėra ženklų, kuriuos susirašinėjimo programos pakeičia (_ * ~ : –), o rasti jį galima
+// bet kokiame tekste: tarpai, eilučių lūžiai ir citatų ženklai praleidžiami, viename užraše gali būti kelių žaidimų ar kelios to paties žaidimo kopijos (imama naujausia).
+const KP={id:'prekes',pre:'prekes.',own:['test','kopija','pries']};   // own – tik šio telefono įrašai: į kopiją nededami, atkuriant neliečiami. Nebaigtas lygis (run) irgi nekopijuojamas
+const kpKeys=()=>Object.keys(localStorage).filter(k=>k.startsWith(KP.pre)&&!KP.own.includes(k.slice(KP.pre.length)));
+function kpData(){const d={};kpKeys().forEach(k=>{const n=k.slice(KP.pre.length);if(n!=='run')try{d[n]=JSON.parse(localStorage.getItem(k))}catch(e){}});return d}
+const kpCrc=b=>{let c=-1;for(const x of b){c^=x;for(let i=0;i<8;i++)c=c>>>1^(c&1?0xEDB88320:0)}return ~c>>>0};
+const kpPipe=async(b,st)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(st)).arrayBuffer());
+const kpSafe=x=>typeof x==='string'?!/[<>&"'`]/.test(x):!x||typeof x!=='object'||Object.entries(x).every(([k,v])=>kpSafe(k)&&kpSafe(v));   // svetimame kode neturi būti HTML
+async function kpPack(d){const j=new TextEncoder().encode(JSON.stringify({t:Date.now(),v:VERSION,d})),c=kpCrc(j);let m=0,b=j;
+  try{b=await kpPipe(j,new CompressionStream('deflate-raw'));m=1}catch(e){}   // sena naršyklė – be suspaudimo
+  let s=String.fromCharCode(m,c>>>24,c>>>16&255,c>>>8&255,c&255);for(const x of b)s+=String.fromCharCode(x);
+  return `#${KP.id}1#${btoa(s).replace(/=+$/,'')}#`}
+async function kpUnpack(txt){let best=null,err='none',who='';
+  for(const [,id,ver,body] of txt.matchAll(/#([a-z]+)(\d+)#([^#]*)/g)){
+    if(id!==KP.id){if(err==='none'){err='other';who=id}continue}
+    if(ver!=='1'){err='new';continue}
+    try{const b=Uint8Array.from(atob(body.split(/\n\s*\n/)[0].replace(/[^A-Za-z0-9+/]/g,'')),c=>c.charCodeAt(0));
+      let st=null;if(b[0]>1)throw 0;if(b[0])try{st=new DecompressionStream('deflate-raw')}catch(e){err='old';continue}
+      const j=st?await kpPipe(b.subarray(5),st):b.subarray(5);if(kpCrc(j)!==(b[1]<<24|b[2]<<16|b[3]<<8|b[4])>>>0)throw 0;
+      const o=JSON.parse(new TextDecoder().decode(j));if(!kpSafe(o)||!kpSum(o.d))throw 0;if(!best||o.t>best.t)best=o}
+    catch(e){err='bad'}}
+  if(best)return best;const e=Error(err);if(err==='other')e.who=who;throw e}
+/* pakeičia visą progresą kopija ir perkrauna žaidimą; nepavykus įrašyti – viskas lieka, kaip buvo */
+function kpApply(d,mark){const L=localStorage,all=()=>Object.keys(L).filter(k=>k.startsWith(KP.pre)),old=all().map(k=>[k,L.getItem(k)]),now=kpData(),put=(n,v)=>L.setItem(KP.pre+n,JSON.stringify(v));
+  store.off=1;   // nuo čia žaidimas nieko neberašo, kad laikmačiai ar išeinant išsaugomas lygis neperrašytų atkurto progreso
+  try{if((kpSum(now)||0).st)put('pries',{t:Date.now(),d:now});   // kad būtų galima grąžinti, kas buvo
+    kpKeys().forEach(k=>L.removeItem(k));for(const n in d)if(n!=='run'&&!KP.own.includes(n))put(n,d[n]);if(mark)put('kopija',mark)}
+  catch(e){try{all().forEach(k=>L.removeItem(k));old.forEach(([k,v])=>L.setItem(k,v))}catch(e2){}store.off=0;return false}
+  try{sessionStorage.setItem(KP.pre+'atkurta',1)}catch(e){}
+  location.reload();return true}
+/* --- nuo čia – tik šio žaidimo dalis: skaičiai palyginimui ir langai --- */
+function kpSum(d){const n=(x,m)=>Number.isInteger(x)&&x>=0&&x<=m,o=x=>x&&typeof x==='object'?x:{},st=Object.values(o(o(d).stars)),lv=o(d).unlocked==null?1:d.unlocked,co=o(d).coins;
+  if(!n(lv,MAXL+1)||!n(co,1e9)||!st.every(x=>n(x,4)))return null;   // ne šio žaidimo duomenys
+  return {lv:Math.min(lv,MAXL),st:st.reduce((a,b)=>a+b,0),co,al:Object.keys(o(d.album)).length,ac:Object.keys(o(o(d.ach).got)).length}}
+const kpNow=()=>kpSum(kpData())||{lv:1,st:0,co:0,al:0,ac:0};
+const kpLine=s=>`${s.lv} lygis · ⭐ ${s.st} · 🪙 ${s.co}`;
+const kpWhen=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
+const kpMsg=(t,c)=>{const e=$('km');if(e){e.textContent=t;e.className='kmsg '+(c||'')}};
+const KP_ERR={none:'Kodo čia nėra. Įklijuok visą išsaugotą žinutę.',bad:'Kodas nepilnas arba pakeistas. Nukopijuok visą žinutę iš naujo.',new:'Kopija iš naujesnės versijos. Pirmiausia atnaujink žaidimą.',old:'Naršyklė per sena. Atnaujink ją ir bandyk dar kartą.'};
+async function openCopy(){const last=store.get('prekes.kopija',null),prev=store.get('prekes.pries',null),sh=!!navigator.share;
+  showCard(`<div class="ribbon blue">Progreso kopija</div><p>Progresas saugomas tik šiame telefone. Nusiųsk kopiją sau, pavyzdžiui, į užrašus ar el. paštą, ir prireikus viską atkursi.</p>
+    <textarea id="kt" class="kbox" readonly>Ruošiama…</textarea><p id="km" class="kmsg">${last?`Paskutinė kopija: ${kpWhen(last.t)}, ${last.lv} lygis`:'Kopijos dar nedarei'}</p>
+    <div class="pm">${sh?'<button class="primary big" id="ks" disabled>📤 Siųsti sau</button>':''}<button id="kc" class="${sh?'':'primary big'}" disabled>📋 Kopijuoti kodą</button><button id="ka">📥 Atkurti iš kopijos</button>${prev?'<button id="ku">↩️ Grąžinti, kas buvo</button>':''}<button id="kb">← Atgal</button></div>`);
+  const box=$('kt');$('kb').onclick=openSettings;$('ka').onclick=openRestore;if(prev)$('ku').onclick=()=>kpAsk(prev,true);
+  let txt,s;try{const d=kpData();s=kpSum(d);const c=await kpPack(d),o=await kpUnpack(c);if(JSON.stringify(o.d)!==JSON.stringify(d))throw 0;   // kopiją iškart perskaitom ir patikrinam – negalimos atkurti neduodam
+    txt=`🛒 Prekių rūšiuotojas – progreso kopija\n${kpWhen(o.t)} · ${kpLine(s)}\nAtkurti: arnoldasbud.github.io/prekes → ⚙️ Nustatymai → 💾 Progreso kopija\n${c}`}
+  catch(e){if(box.isConnected){box.value='';kpMsg('Kopijos padaryti nepavyko – naršyklė neleidžia skaityti progreso.','bad')}return}
+  if(!box.isConnected)return;box.value=txt;
+  const done=t=>{store.set('prekes.kopija',{t:Date.now(),lv:s.lv});kpMsg(t,'ok')};
+  if(sh){$('ks').disabled=false;$('ks').onclick=async()=>{try{await navigator.share({title:'Prekių rūšiuotojas – progreso kopija',text:txt});done('✅ Kopija perduota')}catch(e){if(e.name!=='AbortError')kpMsg('Siųsti nepavyko – nukopijuok kodą.','bad')}}}
+  $('kc').disabled=false;$('kc').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(e){box.focus();box.select();try{ok=document.execCommand('copy')}catch(e2){}}
+    if(ok)done('✅ Nukopijuota. Įklijuok į užrašus ar laišką sau.');else kpMsg('Pažymėk visą tekstą laukelyje ir nukopijuok.','bad')}}
+function openRestore(){showCard(`<div class="ribbon blue">Atkurti iš kopijos</div><p>Įklijuok išsaugotą žinutę. Kodą joje žaidimas suras pats.</p>
+    <textarea id="kt" class="kbox" placeholder="#prekes1#…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><p id="km" class="kmsg"></p>
+    <button class="primary big" id="kp">📋 Įklijuoti</button><button id="kb">← Atgal</button>`);
+  const box=$('kt'),chk=async()=>{const x=box.value;if(!x.trim())return kpMsg('');
+    try{const o=await kpUnpack(x);if(box.isConnected&&box.value===x)kpAsk(o)}catch(e){if(box.isConnected&&box.value===x)kpMsg(e.who?`Čia kito žaidimo („${e.who}“) kopija. Atkurk ją tame žaidime.`:KP_ERR[e.message]||KP_ERR.bad,'bad')}};
+  box.oninput=chk;$('kb').onclick=openCopy;
+  $('kp').onclick=async()=>{let x='';try{x=await navigator.clipboard.readText()}catch(e){}if(!box.isConnected)return;if(x){box.value=x;chk()}else{box.focus();kpMsg('Palaikyk pirštą ant laukelio ir pasirink „Įklijuoti“.')}}}
+function kpAsk(o,undo){const a=kpNow(),b=kpSum(o.d),less=b.lv<a.lv||b.st<a.st;
+  showCard(`<h2>${undo?'↩️ Grąžinti, kas buvo?':'📥 Atkurti šią kopiją?'}</h2><p>${undo?'Prieš atkūrimą':'Padaryta'} ${kpWhen(o.t)}</p>
+    <div class="ktab"><span></span><span>Dabar</span><span>${undo?'Buvo':'Kopijoje'}</span>${[['🏁 Lygis','lv'],['⭐ Žvaigždės','st'],['🪙 Monetos','co'],['📒 Kolekcija','al'],['🏆 Pasiekimai','ac']].map(([n,k])=>`<span>${n}</span><span>${a[k]}</span><span class="${b[k]>a[k]?'up':b[k]<a[k]?'dn':''}">${b[k]}</span>`).join('')}</div>
+    <p id="km" class="${less?'warnS':''}">${less?'⚠️ Čia progreso mažiau nei dabar!':'Dabartinis progresas bus pakeistas.'}</p>
+    <button class="cont big" id="ky">${undo?'Grąžinti':'Atkurti'}</button><button id="kb">Ne, palikti kaip yra</button>`);
+  $('kb').onclick=openCopy;$('ky').onclick=()=>{if(!kpApply(o.d,undo?null:{t:o.t,lv:b.lv}))kpMsg('Įrašyti nepavyko. Progresas liko toks, koks buvo.','bad')}}
 /* baigtas lygis (laimėtas ar pralaimėtas) ir uždarytas langas: laimėjus – kitas lygis, pralaimėjus – tas pats iš naujo */
 function afterFinished(){const g=game;
   if(g.status==='win'){if(g.special){newGame(Math.min(unlocked,MAXL));showHome();return}newGame(playable(level+1)?level+1:Math.min(unlocked,MAXL))}
@@ -1471,13 +1545,14 @@ addEventListener('pointerup',armBack,true);addEventListener('click',armBack,true
 addEventListener('popstate',()=>{BACK.armed=false;saveRun();onBack()});
 function onBack(){const vis=b=>b&&!b.disabled&&b.offsetParent!==null&&getComputedStyle(b).visibility!=='hidden';
   if($('overlay').classList.contains('show')){
-    for(const id of ['pr','hok','cn','qn','rn','tno','ab','sb','alx','avx','bx','chn','chx']){const b=$(id);if(vis(b)){b.click();return}}
+    for(const id of ['pr','hok','cn','qn','rn','tno','ab','sb','kb','alx','avx','bx','chn','chx']){const b=$(id);if(vis(b)){b.click();return}}
     return}   // pergalės ar pralaimėjimo lange – niekur neišeinam
   if($('menu').classList.contains('show')){$('mx').click();return}
   if(HOME.on){toast('👋 Išeiti iš žaidimo?','Braukite „atgal“ dar kartą');return}   // antras „atgal“ iš karto – išeina (progresas išsaugotas)
   if(game&&game.status==='play')openPause()}
 try{if(hosted()&&navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}   // prašom naršyklės neištrinti išsaugoto progreso
 HOME.on=true;if(!resumeRun(loadRun()))newGame(level,false);showHome();setTimeout(achCheck,2500);
+try{if(sessionStorage.getItem('prekes.atkurta')){sessionStorage.removeItem('prekes.atkurta');setTimeout(()=>toast('✅ Progresas atkurtas',kpLine(kpNow())),500)}}catch(e){}
 
 </script>
 </body>
