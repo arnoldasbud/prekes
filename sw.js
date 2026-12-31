@@ -1,13 +1,16 @@
 // Prekių rūšiuotojas – offline talpykla.
 // Su internetu visada imam naujausią failą (ir atnaujinam talpyklą), be interneto – žaidžiam iš talpyklos.
-const CACHE='prekes-v11';
+// Tame pačiame adrese gyvena ir kiti žaidimai, todėl skaitom, rašom ir trinam tik savo („prekes-…“) talpyklas.
+const PREFIX='prekes-',CACHE=PREFIX+'v12';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim())});
+// žaidimo puslapis visada laikomas vienu raktu „./“ – kad be interneto neatsidarytų senesnė „index.html“ kopija
+const keyOf=rq=>rq.mode==='navigate'||new URL(rq.url).pathname.endsWith('/index.html')?'./':rq;
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
-  const u=new URL(e.request.url);
-  if(e.request.method!=='GET'||u.origin!==location.origin)return;
+  const rq=e.request,u=new URL(rq.url);
+  if(rq.method!=='GET'||u.origin!==location.origin)return;
   if(u.pathname.endsWith('version.json'))return;
-  e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));return r})
-    .catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('./index.html'))));
+  e.respondWith(fetch(rq).then(r=>{if(r.ok){const cp=r.clone();e.waitUntil(caches.open(CACHE).then(c=>c.put(keyOf(rq),cp)))}return r})
+    .catch(()=>caches.open(CACHE).then(c=>c.match(keyOf(rq),{ignoreSearch:true}).then(r=>r||c.match('./')))));
 });

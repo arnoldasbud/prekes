@@ -692,7 +692,7 @@ class Game{
 </script>
 <script>
 /* ===================== VALDYMAS ===================== */
-const VERSION='1.6.2';   // ⚠️ keičiant žaidimą – padidinti čia ir version.json
+const VERSION='1.6.3';   // ⚠️ keičiant žaidimą – padidinti čia ir version.json
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 let unlocked=store.get('prekes.unlocked',1),level=Math.min(unlocked,MAXL),best=store.get('prekes.stars',{});
@@ -1329,7 +1329,7 @@ const ACH=[
  {id:'nohelp10',ic:'💪',n:'Be pagalbos',d:'Įveik 10 lygių nenaudodamas pagalbų',k:'nohelp',t:10,r:30},
  {id:'boss1',ic:'🔥',n:'Bosų medžiotojas',d:'Įveik bosą',k:'boss',t:1,r:20},
  {id:'boss10',ic:'👑',n:'Bosų griovėjas',d:'Įveik 10 skirtingų bosų',k:'boss',t:10,r:60},
- {id:'world',ic:'🏁',n:'Etapas įveiktas',d:'Įveik etapo bosą (75 lygį)',k:'world',t:1,r:50},
+ {id:'world',ic:'🏁',n:'Etapas įveiktas',d:'Įveik etapo bosą ('+STAGE+' lygį)',k:'world',t:1,r:50},
  {id:'world5',ic:'🌍',n:'Ilgų distancijų pirkėjas',d:'Įveik 5 etapų bosus',k:'world',t:5,r:150},
  {id:'daily1',ic:'📅',n:'Kasdienis',d:'Įveik dienos iššūkį',k:'daily',t:1,r:15},
  {id:'daily30',ic:'🗓️',n:'Ištikimas pirkėjas',d:'Įveik 30 dienos iššūkių',k:'daily',t:30,r:100},
@@ -1436,8 +1436,9 @@ async function checkUpdate(manual){
       say(`🆕 Yra nauja versija <b>${j.version}</b>${j.notes?' – '+j.notes:''}<br><button class="primary" id="cun" style="margin-top:8px;width:100%">Atnaujinti dabar</button>`,'#86efac');const b=$('cun');if(b)b.onclick=applyUpdate}
     else say(`✅ Turi naujausią versiją (${VERSION})`,'#86efac');
   }catch(e){say(navigator.onLine?'⚠️ Nepavyko pasiekti serverio. Patikrink internetą ir bandyk dar kartą.':'📴 Nėra interneto ryšio.','#fca5a5')}}
+// talpyklų čia netrinam: senas savo versijas išvalo sw.js, o kitų žaidimų kopijos tame pačiame adrese turi likti
 async function applyUpdate(){$('updb').textContent='Atnaujinama…';
-  try{if(UPD.reg){await UPD.reg.update()}const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)))}catch(e){}
+  try{if(UPD.reg)await Promise.race([UPD.reg.update(),new Promise(r=>setTimeout(r,5000))])}catch(e){}
   location.reload()}
 $('updb').onclick=applyUpdate;$('updx').onclick=()=>$('upd').classList.remove('show');
 if(hosted()&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').then(r=>{UPD.reg=r}).catch(()=>{})}
@@ -1464,7 +1465,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)saveRun()})
 /* ===================== ANDROID „ATGAL“ GESTAS ===================== */
 // Braukimas nuo ekrano krašto Android telefone = „atgal“, o be istorijos jis uždaro programėlę. Laikom vieną papildomą istorijos įrašą:
 // „atgal“ nuima jį, ir vietoj išėjimo atidarom pauzę ar uždarom atvirą langą. Įrašą grąžinam po kito paspaudimo (to reikalauja naršyklė).
-const BACK={armed:false};
+const BACK={armed:!!(history.state&&history.state.prekes)};   // po perkrovimo įrašas jau yra – antro nebereikia
 function armBack(){if(BACK.armed)return;try{history.pushState({prekes:1},'');BACK.armed=true}catch(e){}}
 addEventListener('pointerup',armBack,true);addEventListener('click',armBack,true);addEventListener('keydown',armBack,true);   // lietimui naudotojo veiksmas užskaitomas tik atitraukus pirštą
 addEventListener('popstate',()=>{BACK.armed=false;saveRun();onBack()});
