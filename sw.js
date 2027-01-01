@@ -1,7 +1,7 @@
 // Prekių rūšiuotojas – offline talpykla.
 // Su internetu visada imam naujausią failą (ir atnaujinam talpyklą), be interneto – žaidžiam iš talpyklos.
 // Tame pačiame adrese gyvena ir kiti žaidimai, todėl skaitom, rašom ir trinam tik savo („prekes-…“) talpyklas.
-const PREFIX='prekes-',CACHE=PREFIX+'v13';
+const PREFIX='prekes-',CACHE=PREFIX+'v14';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg'];
 // žaidimo puslapis visada laikomas vienu raktu „./“ – kad be interneto neatsidarytų senesnė „index.html“ kopija
 const keyOf=rq=>rq.mode==='navigate'||new URL(rq.url).pathname.endsWith('/index.html')?'./':rq;

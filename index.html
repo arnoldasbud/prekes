@@ -42,6 +42,8 @@ header{display:flex;align-items:center;gap:6px;padding:8px 8px 4px;position:rela
 #pause{background:linear-gradient(#93c5fd,#3b82f6);border-color:#dbeafe;box-shadow:0 4px 0 #1e40af,0 6px 10px rgba(0,0,0,.25)}
 #hint.new{animation:glow 1s infinite alternate}@keyframes glow{to{box-shadow:0 4px 0 #b45309,0 0 0 5px rgba(253,224,71,.55)}}
 #lvlBtn:active,.hbtn button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.4)}
+@media(max-width:383px){header{gap:4px;padding:8px 6px 4px}#lvlBtn{padding:5px 8px 6px}#lvlBtn b{font-size:16px}#lvlBtn small{font-size:10.5px}.stats{gap:4px}.stats span{padding:4px 7px 4px 5px;font-size:14px;gap:3px}.hbtn{gap:5px}.hbtn button{width:40px}}   /* siauresni telefonai (360 px) – kad ⚙️ neišlįstų už krašto */
+@media(max-width:345px){header{padding:8px 5px 4px}#lvlBtn{padding:5px 6px 6px}#lvlBtn b{font-size:14px}#lvlBtn small{font-size:9.5px}.stats span{padding:4px 6px 4px 4px;font-size:12.5px}.hbtn button{width:36px;font-size:18px}}
 #strip{display:flex;align-items:center;gap:8px;padding:2px 10px 6px;font-size:12px;font-weight:600;position:relative;z-index:4}
 #strip .ch{display:flex;flex-direction:column;gap:2px;max-width:58%;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 #strip .ch div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1494,7 +1496,7 @@ function loseCard(){const g=game,time=g.why==='time',mvs=g.why==='moves';sfx('lo
   const pct=Math.round(g.progress()*100),own=!time&&!mvs&&(INV.shelf||0)>0,ownU=(INV.undo||0)>0;
   const opt=mvs?{txt:'👣 +5 ėjimai',cost:20}:time?{txt:'⏱️ +45 s',cost:25}:{txt:'➕ Nauja lentyna',cost:30},price=testMode?'nemokamai':own?`turi ×${INV.shelf}`:opt.cost+' 🪙',can=testMode||own||COINS>=opt.cost;
   showCard(`<div class="ribbon lose">${mvs?'Baigėsi ėjimai!':time?'Laikas baigėsi!':'Nebėra ėjimų!'}</div><div class="newm">${mvs?'👣':time?'⏰':'🧱'}</div>
-    <p><b>Beveik pavyko!</b> ${g.orders?'Užsakymų įvykdyta':'Jau išrikiavai'}:</p><div class="pct"><i style="width:${pct}%"></i><b>${pct} %</b></div>
+    <p><b>${g.puz&&pct<50?'Šįkart nepavyko.':'Beveik pavyko!'}</b> ${g.orders?'Užsakymų įvykdyta':'Jau išrikiavai'}:</p><div class="pct"><i style="width:${pct}%"></i><b>${pct} %</b></div>
     ${STREAK>0&&!g.special?`<p class="warnS">Pasiduosi – prarasi seriją 🔥${STREAK}</p>`:''}
     <button class="cont big pulse" id="lc" ${can?'':'disabled'}>${opt.txt} · ${price}</button>
     ${!time&&!mvs&&g.hist.length?`<button id="lu" ${testMode||ownU||COINS>=5?'':'disabled'}>↩️ Atšaukti ėjimą · ${testMode?'nemokamai':ownU?'turi ×'+INV.undo:'5 🪙'}</button>`:''}
