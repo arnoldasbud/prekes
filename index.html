@@ -356,7 +356,7 @@ body.w7{background:radial-gradient(130% 85% at 50% 0%,#7c3aed 0,#4338ca 26%,#1e1
 .shelf.dept{background:linear-gradient(#ecfeff,#a5e3f5 60%,#67cbe6)!important;box-shadow:inset 0 0 0 3px #0ea5e9,inset 0 8px 12px rgba(3,105,161,.3)}
 .shelf.dept.ht{animation:ht .6s infinite alternate}
 .cat{position:absolute;inset:-2px -2px 0;z-index:6;display:flex;align-items:flex-end;justify-content:center;border-radius:inherit;background:linear-gradient(rgba(15,23,42,.08),rgba(15,23,42,.42));cursor:pointer}
-.cat span{font-size:calc(var(--sz)*1.55);line-height:.95;transform:scaleX(-1);filter:drop-shadow(0 4px 3px rgba(0,0,0,.45));transform-origin:50% 100%;animation:catB 2.6s ease-in-out infinite}
+.cat span{pointer-events:none;font-size:calc(var(--sz)*1.55);line-height:.95;transform:scaleX(-1);filter:drop-shadow(0 4px 3px rgba(0,0,0,.45));transform-origin:50% 100%;animation:catB 2.6s ease-in-out infinite}
 .cat.q1 span{transform:none;animation-name:catB2}
 @keyframes catB{50%{transform:scaleX(-1) scaleY(.955)}}@keyframes catB2{50%{transform:scaleY(.955)}}
 .cat b,.paw{position:absolute;white-space:nowrap;background:linear-gradient(#fde047,#f59e0b);color:#422006;border:2px solid #fff;border-radius:11px;font-weight:700;font-size:12px;line-height:17px;padding:0 6px;box-shadow:0 2px 0 rgba(0,0,0,.3);pointer-events:none}
