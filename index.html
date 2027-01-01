@@ -332,6 +332,58 @@ body{-webkit-touch-callout:none}
 .ord.wait{opacity:.8;filter:saturate(.75)}
 .ord.done::before{display:none}
 #orders{padding-top:10px}
+/* ===== ANTRAS SEZONAS: temos ===== */
+body.w5{background:radial-gradient(130% 85% at 50% 0%,#fef9c3 0,#bef264 26%,#4d7c0f 64%,#1a2e05 100%)}
+body.w6{background:linear-gradient(#7dd3fc 0,#38bdf8 34%,#0284c7 58%,#0369a1 66%,#fbbf24 82%,#b45309 100%)}
+body.w7{background:radial-gradient(130% 85% at 50% 0%,#7c3aed 0,#4338ca 26%,#1e1b4b 62%,#020617 100%)}
+.w5 .cab{background:linear-gradient(#a16207,#713f12);box-shadow:inset 0 3px 0 rgba(255,255,255,.25),inset 0 -4px 0 rgba(0,0,0,.25),0 9px 0 #422006,0 16px 28px rgba(0,0,0,.35)}
+.w5 .cab::before{content:'';position:absolute;left:-5px;right:-5px;top:-11px;height:18px;z-index:2;pointer-events:none;border-radius:12px 12px 0 0;background:radial-gradient(circle at 11px 11px,transparent 0,transparent 0) 0 0/22px 18px,repeating-linear-gradient(90deg,#ef4444 0 22px,#fff7ed 22px 44px);box-shadow:0 3px 4px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.35);clip-path:polygon(0 0,100% 0,100% 72%,97% 100%,92% 78%,87% 100%,82% 78%,77% 100%,72% 78%,67% 100%,62% 78%,57% 100%,52% 78%,47% 100%,42% 78%,37% 100%,32% 78%,27% 100%,22% 78%,17% 100%,12% 78%,7% 100%,2% 78%,0 72%)}
+.w5 .shelf{background:repeating-linear-gradient(180deg,transparent 0 13px,rgba(120,53,15,.16) 13px 15px),radial-gradient(130% 95% at 50% 0%,#fefce8 0,#fde9b0 55%,#e7bd72 100%);box-shadow:inset 0 7px 10px -2px rgba(113,63,18,.45)}
+.w5 .plank{background:linear-gradient(#84cc16,#4d7c0f);box-shadow:0 3px 0 #365314}
+.w6 .cab{background:linear-gradient(#f8fafc,#bae6fd);box-shadow:inset 0 -4px 0 #7dd3fc,0 9px 0 #0369a1,0 16px 28px rgba(7,89,133,.4)}
+.w6 .shelf{background:repeating-linear-gradient(90deg,rgba(14,116,144,.09) 0 2px,transparent 2px 22px),radial-gradient(130% 95% at 50% 0%,#fffef5 0,#fef3c7 55%,#fcd98a 100%);box-shadow:inset 0 6px 10px rgba(3,105,161,.3)}
+.w6 .plank{background:linear-gradient(#38bdf8,#0284c7);box-shadow:0 3px 0 #075985}
+.w6 .it.junk .jx{filter:saturate(.5) brightness(1.15) blur(.5px);display:inline-block;transform:scaleY(.72) translateY(16%)}
+.w7 .cab{background:linear-gradient(#94a3b8,#475569);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 0 0 2px #64748b,0 9px 0 #1e293b,0 0 34px rgba(139,92,246,.55)}
+.w7 .shelf{background:radial-gradient(130% 95% at 50% 0%,#f5f3ff 0,#ddd6fe 52%,#a5b4fc 100%);box-shadow:inset 0 6px 12px rgba(49,46,129,.45),inset 0 0 0 1px rgba(255,255,255,.7)}
+.w7 .plank{background:linear-gradient(90deg,#22d3ee,#a78bfa,#f472b6);box-shadow:0 3px 0 #4c1d95,0 0 10px rgba(167,139,250,.9)}
+.w7 .it.junk .jx{filter:grayscale(1) brightness(.6)}
+.stg.s5{background:linear-gradient(#4d7c0f,#bef264)}.stg.s6{background:linear-gradient(#0284c7,#7dd3fc 60%,#fde68a)}.stg.s7{background:linear-gradient(#1e1b4b,#7c3aed)}
+/* ===== antro sezono kliūtys ===== */
+.sign{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);z-index:4;white-space:nowrap;pointer-events:none;background:linear-gradient(#0ea5e9,#0369a1);color:#fff;border:2px solid #fff;border-radius:8px;padding:0 7px 1px;font-weight:700;font-size:clamp(10.5px,calc(var(--sz)*.22),14px);line-height:1.35;text-shadow:0 1px 1px rgba(0,0,0,.35);box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.shelf.dept{background:linear-gradient(#ecfeff,#a5e3f5 60%,#67cbe6)!important;box-shadow:inset 0 0 0 3px #0ea5e9,inset 0 8px 12px rgba(3,105,161,.3)}
+.shelf.dept.ht{animation:ht .6s infinite alternate}
+.cat{position:absolute;inset:-2px -2px 0;z-index:6;display:flex;align-items:flex-end;justify-content:center;border-radius:inherit;background:linear-gradient(rgba(15,23,42,.08),rgba(15,23,42,.42));cursor:pointer}
+.cat span{font-size:calc(var(--sz)*1.55);line-height:.95;transform:scaleX(-1);filter:drop-shadow(0 4px 3px rgba(0,0,0,.45));transform-origin:50% 100%;animation:catB 2.6s ease-in-out infinite}
+.cat.q1 span{transform:none;animation-name:catB2}
+@keyframes catB{50%{transform:scaleX(-1) scaleY(.955)}}@keyframes catB2{50%{transform:scaleY(.955)}}
+.cat b,.paw{position:absolute;white-space:nowrap;background:linear-gradient(#fde047,#f59e0b);color:#422006;border:2px solid #fff;border-radius:11px;font-weight:700;font-size:12px;line-height:17px;padding:0 6px;box-shadow:0 2px 0 rgba(0,0,0,.3);pointer-events:none}
+.cat b{left:50%;bottom:-5px;transform:translateX(-50%)}
+.paw{left:-5px;top:-5px;z-index:5;animation:pulse .7s infinite alternate}.btnr.at~.paw{left:24px}
+.btnr{position:absolute;z-index:5;pointer-events:none;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;font-weight:700;color:#fff;border:3px solid #fff;text-shadow:0 1px 1px rgba(0,0,0,.4);background:radial-gradient(circle at 38% 30%,#fecaca 0,#ef4444 38%,#991b1b 100%);box-shadow:0 3px 0 rgba(0,0,0,.35),0 0 10px rgba(239,68,68,.7)}
+.btnr.c1{background:radial-gradient(circle at 38% 30%,#dbeafe 0,#3b82f6 38%,#1e3a8a 100%);box-shadow:0 3px 0 rgba(0,0,0,.35),0 0 10px rgba(59,130,246,.7)}
+.btnr.at{left:-6px;top:-6px;animation:btnG 1.1s ease-in-out infinite alternate}@keyframes btnG{to{transform:scale(1.14)}}
+.shut{position:absolute;inset:0 0 3px;z-index:5;border-radius:10px 10px 4px 4px;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:6px;background:repeating-linear-gradient(180deg,rgba(226,232,240,.97) 0 3px,rgba(148,163,184,.95) 3px 11px,rgba(71,85,105,.95) 11px 13px,rgba(15,23,42,.25) 13px 15px);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6),inset 0 -6px 8px rgba(15,23,42,.35)}
+.shut .btnr{position:static;width:32px;height:32px;font-size:18px}
+.shut.gone{animation:shutUp .6s cubic-bezier(.5,0,.7,1) forwards;pointer-events:none;transform-origin:50% 0}@keyframes shutUp{to{clip-path:inset(0 0 100% 0);transform:translateY(-10%)}}
+.it.jok{text-shadow:0 0 12px #fde047,0 0 4px #fff,0 4px 4px rgba(0,0,0,.35);animation:jokG 1.5s ease-in-out infinite alternate}@keyframes jokG{to{text-shadow:0 0 20px #facc15,0 0 8px #fff,0 4px 4px rgba(0,0,0,.35);transform:rotate(5deg)}}
+.it.jok.sel,.it.jok.hs{animation:hs .6s infinite alternate}
+#night{position:absolute;inset:-4px 0;z-index:7;pointer-events:none;display:none;opacity:1;transition:opacity .35s;--lx:50%;--ly:50%;--lr:96px;background:radial-gradient(circle var(--lr) at var(--lx) var(--ly),rgba(254,240,138,.16) 0,rgba(254,240,138,.1) 55%,rgba(2,6,23,.55) 80%,rgba(2,6,23,.955) 100%)}
+#night.on{display:block}#night.lit{opacity:0}
+.trk{display:flex;align-items:center;gap:8px;background:linear-gradient(#fff,#ffedd5);color:#7c2d12;border:3px solid #fff;border-radius:16px;padding:2px 10px 3px 8px;box-shadow:0 4px 0 #ea580c,0 6px 12px rgba(0,0,0,.25);text-align:left;font-weight:700;font-size:14px;line-height:1.1}
+.trk>b{font-size:32px;line-height:1;transform:scaleX(-1)}.trk small{display:block;font-size:11px;font-weight:600;color:#c2410c}
+.trk .its{display:flex;gap:2px}.trk .its i{font-style:normal;font-size:25px;line-height:1.2;background:#fed7aa;border-radius:9px;padding:1px 3px;box-shadow:inset 0 2px 3px rgba(0,0,0,.12)}
+.trk em{font-style:normal;background:#ea580c;color:#fff;border-radius:999px;padding:1px 7px;font-size:12px}
+.trk:active{transform:translateY(3px);box-shadow:0 1px 0 #ea580c}.trk.soon>b{animation:trkS .35s infinite alternate}@keyframes trkS{to{transform:scaleX(-1) translateY(-3px)}}
+.trk.done{opacity:.75;box-shadow:0 3px 0 #94a3b8;background:linear-gradient(#fff,#e2e8f0);color:#475569}.trk.done small{color:#64748b}
+#tbox.sprint{background:linear-gradient(#f59e0b,#dc2626)}#tbox.prize{background:linear-gradient(#fbbf24,#b45309)}
+/* ===== antro sezono langai ir žemėlapis ===== */
+.s2g{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.s2g span{display:flex;flex-direction:column;align-items:center;gap:2px;background:#ede9fe;border-radius:14px;padding:7px 2px 6px;font-size:12.5px;font-weight:600;color:#4c1d95;line-height:1.15}.s2g span b{font-size:30px;line-height:1.1}
+.nd.sprint{background:linear-gradient(#fde047,#ea580c);box-shadow:0 5px 0 #9a3412,0 8px 14px rgba(0,0,0,.35)}.nd.puzzle{background:linear-gradient(#c084fc,#6d28d9);box-shadow:0 5px 0 #4c1d95,0 8px 14px rgba(0,0,0,.35)}.nd.prize{background:linear-gradient(#fde68a,#d97706);box-shadow:0 5px 0 #92400e,0 8px 14px rgba(0,0,0,.35)}
+.nd.lock{background:linear-gradient(#cbd5e1,#64748b)!important;box-shadow:0 5px 0 #334155!important}
+.nd.s2{font-size:16px}
+.mtabs{display:flex;gap:6px;padding:8px 12px;background:#4c1d95;z-index:6}.mtabs button{flex:1;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.25);padding:7px;font-weight:700;font-size:15px;color:#ddd6fe}.mtabs button.on{background:linear-gradient(#fcd34d,#f59e0b);color:#78350f;border-color:#fff}
+.mold{position:absolute;left:50%;transform:translateX(-50%);z-index:4;border-radius:14px;padding:9px 18px;font-weight:700;font-size:15px;color:#4c1d95;background:#fff;border:2px solid #ddd6fe;box-shadow:0 4px 0 rgba(0,0,0,.3);white-space:nowrap}
 /* ===== progreso kopija ===== */
 .kbox{display:block;flex:none;width:100%;height:105px;resize:none;margin:0;padding:8px 10px;border:2px solid #cbd5e1;border-radius:12px;background:#fff;color:#64748b;font:500 13px/17px var(--font);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;touch-action:auto}
 .kbox:focus{outline:0;border-color:#60a5fa}@media(max-height:700px){.kbox{height:71px}}
@@ -351,7 +403,7 @@ body{-webkit-touch-callout:none}
   </header>
   <div id="strip"></div>
   <div id="orders"></div>
-  <div id="board"><div id="top"><div id="grid"></div><div id="elev"></div></div><div id="conv"></div><div id="combo"></div><div id="banner"></div></div>
+  <div id="board"><div id="top"><div id="grid"></div><div id="elev"></div></div><div id="conv"></div><div id="night"></div><div id="combo"></div><div id="banner"></div></div>
   <div id="bar"></div>
 </div>
 <div id="fx"></div>
@@ -401,10 +453,11 @@ const XMAS={name:'Kalėdos',emoji:'🎄',items:['🎄','🎁','⛄','🦌','🔔
   sk:{lock:['🔒','Užrakintos dovanos'],frozen:['🧊','Užšalusios prekės'],hidden:['❓','Staigmenos'],dark:['🌙','Kūčių naktis'],small:['📏','Siauros lentynėlės'],conv:['🛷','Rogių konvejeris'],elev:['🛗','Kylančios lentynos'],
     orders:['🎅','Kalėdų Senelio užsakymai'],perish:['🌡️','Tirpstantys'],junk:'💧',spoil:'Ištirpo!',who:['🎅','🤶','🧝','👼']}};
 const EVENT0=10000,isEv=L=>L>EVENT0&&L<=EVENT0+24;
-const STAGE=95,MAXL=1000;
-const cyc=L=>Math.floor((L-1)/STAGE),qOf=L=>(L-1)%STAGE+1,worldOf=L=>isEv(L)?XMAS:WORLDS[cyc(L)%WORLDS.length];
+const STAGE=95,S2=1000,MAXL=9999;   // S2 – paskutinis pirmojo sezono lygis, toliau – antras sezonas (žr. žemiau)
+const isS2=L=>L>S2&&L<EVENT0;
+const cyc=L=>Math.floor((L-1)/STAGE),qOf=L=>(L-1)%STAGE+1,worldOf=L=>isEv(L)?XMAS:isS2(L)?theme2(L):WORLDS[cyc(L)%WORLDS.length];
 /* bosai – kiekvieno 10 lygių bloko gale (15, 25, … 85), didysis – etapo gale (95) */
-const kindOf=L=>{if(isEv(L)){const d=L-EVENT0;return d===24?'big':d===12?'boss':'n'}const q=qOf(L);return q===STAGE?'big':(q%10===5&&q>5)?'boss':'n'},KICON={n:'',boss:' 🔥',big:' 👑'};
+const kindOf=L=>{if(isEv(L)){const d=L-EVENT0;return d===24?'big':d===12?'boss':'n'}if(isS2(L))return s2Of(L).kind;const q=qOf(L);return q===STAGE?'big':(q%10===5&&q>5)?'boss':'n'},KICON={n:'',boss:' 🔥',big:' 👑',sprint:' ⚡',puzzle:' 🧠',prize:' 🎁'};
 /* etapas = 95 lygiai: 1–5 apšilimas, tada kas 10 lygių nauja kliūtis (6, 16, 26 … 86); po 95 – vėl nuo lengviausio */
 const MECH_ORDER=['lock','orders','conv','frozen','perish','elev','hidden','dark','small'],MECH_Q=[6,16,26,36,46,56,66,76,86];
 const MECH_IL=MECH_Q;
@@ -543,7 +596,7 @@ function planExtras(p,res,r){const out={orders:null,targets:null,perish:{}};if(!
     const cand=info.order.filter(t=>!tg.includes(t)).sort((a,b)=>gap(a)-gap(b)).slice(0,Math.max(n,Math.round(n*1.8)));
     shuffle(cand,r).slice(0,n).forEach(t=>{out.perish[t]=Math.min(80,Math.max(20,Math.round(gap(t)*3.5+15)))})}
   return out}
-function generate(L){
+function generate(L){if(isS2(L))return generate2(L);
   const p=params(L);
   // ieškom varianto, kuriame priekyje pakanka laisvų vietų (lengvuose lygiuose – daugiau)
   const want=Math.min(p.free,p.ll<=10?4:3);let best=null,bf=-1;
@@ -551,20 +604,182 @@ function generate(L){
     const ff=res.sh.reduce((a,s)=>a+s.front.filter(x=>!x).length,0);if(ff>bf){bf=ff;best=res}if(ff>=want)break}
   const ex=planExtras(p,best,rng(L*5303+17));
   return {...p,sh:best.sh,sol:best.sol,parMoves:ex.parMoves||best.sol.length+Math.max(2,Math.round(best.sol.length*.1)),parTime:ex.parTime||p.parTime,orders:ex.orders,targets:ex.targets,perish:ex.perish,maxMoves:ex.maxMoves||0,okMoves:ex.okMoves||0}}
+/* ===================== ANTRAS SEZONAS (nuo 1001 lygio) =====================
+   Kad nepabostų: kas 10 lygių – kita kliūčių pora ir kita tema, o kiekviename dešimtuke savas ritmas:
+   1 – trumpa pažintis, 2–4 – sunkėja, 5 – sprintas arba galvosūkis, 6 – su priemaišomis, 7 – atokvėpis, 8 – sunkus, 9 – bosas, 10 – prizinis.
+   Pirmi 6 dešimtukai pristato po vieną naują kliūtį, paskui kiekvienas gauna savo porą: 6 naujos × 9 = 54 poros (540 lygių be pasikartojimo),
+   o dar toliau – po tris kliūtis. Pirmojo sezono lygių šis kodas neliečia. */
+const GOODS2={
+ turgus:['🌷','🌹','🌻','💐','🌺','🌵','🍀','🍄','🌾','🐔','🐥','🐑','🐄','🐝','🦋','🐌','🐞','🐸','🦔','🐰'],
+ pajuris:['🐚','🐠','🐡','🐬','🐳','🐙','🐢','🦈','🏖️','🩱','🩳','👙','🩴','🤿','⛵','🚤','⚓','🌴','🦩','🐧'],
+ kosmosas:['🛸','🪐','🌍','🌙','☄️','🛰️','🔭','👽','👾','🌈','🔬','🕹️','📡','🌞','💫','🧑‍🚀','🧪','🧬','💎','🔮']};
+const NEW_GOODS=Object.values(GOODS2).flat(),JOKER='🃏';
+const WORLDS2=[
+ {name:'Turgus',emoji:'🧺',items:[...GOODS2.turgus,...GOODS.vaisiai.slice(0,29)],
+  sk:{lock:['🔒','Užrakinti prekystaliai'],frozen:['🧊','Šaldytos prekės'],hidden:['🧺','Pintinės su paslaptimi'],dark:['⛺','Po tentu'],small:['📏','Siauri prekystaliai'],conv:['🐴','Važiuojantis vežimas'],elev:['🛗','Kylantys prekystaliai'],
+    orders:['🧾','Turgaus pirkėjai'],perish:['🌡️','Vysta saulėje'],junk:'🪰',spoil:'Suvyto!',who:['👵','👴','👩‍🌾','🧔','👩','👨‍🌾']}},
+ {name:'Pajūris',emoji:'🏖️',items:[...GOODS2.pajuris,...GOODS.gerimai.slice(0,7),'🍦','🍧','🍨','🍉','🍍','🥥','🍋','🕶️','👒','🏐','🛹','🥏','🍤','🦀','🦐'],
+  sk:{lock:['🔒','Užrakintos kabinos'],frozen:['🧊','Ledo gabaluose'],hidden:['🐚','Kriauklėse'],dark:['🌊','Po vandeniu'],small:['📏','Siauros lentynėlės'],conv:['🚤','Plaukiantis plaustas'],elev:['🛗','Kylančios lentynos'],
+    orders:['🧾','Poilsiautojų užsakymai'],perish:['☀️','Tirpsta saulėje'],junk:'💧',spoil:'Ištirpo!',who:['👩','🧑','👱','👧','👦','🧔']}},
+ {name:'Kosmosas',emoji:'🚀',items:[...GOODS2.kosmosas,'🚀','🤖','🎮','🔋','💡','🔦','🧲','⌚','🎯','🎱','🧩','🎲'].filter(x=>x!=='🧲'),
+  sk:{lock:['🔒','Užrakinti skyriai'],frozen:['🧊','Kosminis šaltis'],hidden:['❓','Nežinomi objektai'],dark:['🌑','Juodoji skylė'],small:['📏','Siauros lentynos'],conv:['🛰️','Skriejanti orbita'],elev:['🛗','Kylančios lentynos'],
+    orders:['🧾','Astronautų užsakymai'],perish:['⚡','Senka energija'],junk:'💥',spoil:'Išsieikvojo!',who:['🧑‍🚀','👽','🤖','👨‍🚀','👩‍🚀']}},
+];
+const THEMES2=[WORLDS2[0],WORLDS2[1],WORLDS[2],WORLDS2[2],WORLDS[1],WORLDS[3],WORLDS[0]];   // temos keičiasi kas 10 lygių
+const theme2=L=>THEMES2[Math.floor((L-S2-1)/10)%THEMES2.length];
+const wIdx=w=>w===XMAS?4:WORLDS.includes(w)?WORLDS.indexOf(w):5+WORLDS2.indexOf(w);   // spintos ir fono stilius (.w0–.w7)
+/* naujos kliūtys */
+const NEW2=['dept','cat','shut','night','truck','gold'];
+const SK2={dept:['🏷️','Skyriai'],cat:['🐈','Katinas'],shut:['🪟','Žaliuzės'],night:['🔦','Dingo elektra'],truck:['🚚','Pristatymas'],gold:[JOKER,'Džokeris']};
+const skOf=(w,m)=>w.sk[m]||SK2[m];
+/* skyriai: items – kas telpa į tokią lentyną; near – panašios prekės, kurių tokiame lygyje nededam, kad niekam nekiltų ginčų, kur jų vieta */
+const DEPTS={
+ gerimai:{ic:'🥤',n:'Tik gėrimai',items:GOODS.gerimai.slice(0,7),near:GOODS.gerimai},
+ vaisiai:{ic:'🍎',n:'Tik vaisiai',items:GOODS.vaisiai.slice(0,17),near:GOODS.vaisiai},
+ darzoves:{ic:'🥕',n:'Tik daržovės',items:['🍆','🥦','🥬','🥒','🌶️','🫑','🌽','🥕','🧄','🧅','🥔','🍠'],near:[...GOODS.vaisiai,'🍄','🌾']},
+ saldumynai:{ic:'🍩',n:'Tik saldumynai',items:['🍰','🎂','🧁','🍫','🍬','🍭','🍮','🍩','🍪','🍦','🍧','🍨'],near:GOODS.kepiniai},
+ sportas:{ic:'⚽',n:'Tik sportui',items:['⚽','🏀','🏈','⚾','🎾','🏐','🎱','🎳','🏓','🏸','🥏','🛼','🛹'],near:[...GOODS.zaislai,'🤿']},
+ drabuziai:{ic:'👕',n:'Tik drabužiai',items:['👕','👖','👗','👚','👒','🧢','🎩','🧦','🧤','🧣'],near:[...GOODS.drabuziai,'🩱','🩳','👙','🩴']},
+ svara:{ic:'🧼',n:'Tik švarai',items:['🧴','🧻','🧼','🧽','🪥','🧹','🪣'],near:GOODS.namams},
+ juru:{ic:'🐠',n:'Tik jūrų gyvūnai',items:['🐠','🐡','🐬','🐳','🐙','🐢','🦈'],near:[...GOODS2.pajuris,'🐟','🦀','🦞','🦐','🦑','🦪','🍤','🍣']},
+ geles:{ic:'🌷',n:'Tik gėlės',items:['🌷','🌹','🌻','💐','🌺'],near:['🌷','🌹','🌻','💐','🌺','🌵','🍀','🌾','🍄','🌴']},
+ kosmosas:{ic:'🪐',n:'Tik kosmosui',items:['🛸','🪐','🌍','🌙','☄️','🛰️','🔭','👽','🧑‍🚀'],near:[...GOODS2.kosmosas,'🚀','🤖']},
+};
+/* kurios kliūtys viename lygyje netinka kartu */
+const CLASH2={orders:['perish','truck'],dept:['hidden'],night:['dark','hidden','conv','elev','perish']};
+const clash2=(a,b)=>(CLASH2[a]||[]).includes(b)||(CLASH2[b]||[]).includes(a);
+/* su kuo kiekviena naujovė poruojama: stulpelis – šešių dešimtukų ratas; viename rate partneriai nesikartoja, visos 54 poros skirtingos */
+const PAIR2={
+ dept:['conv','orders','frozen','perish','lock','elev','small','dark','shut'],
+ cat:['orders','conv','elev','lock','hidden','perish','frozen','small','dark'],
+ shut:['perish','frozen','conv','hidden','orders','small','dark','elev','lock'],
+ night:['frozen','small','gold','orders','cat','lock','dept','shut','truck'],
+ truck:['elev','hidden','perish','conv','small','dark','lock','frozen','cat'],
+ gold:['hidden','perish','orders','dark','conv','frozen','elev','lock','small']};
+function feat2(b){if(b<6)return [NEW2[b]];
+  const k=b-6,c=Math.floor(k/6),ord=c=>shuffle(NEW2.slice(),rng(c*613+41)),o=ord(c);if(o[0]===(c?ord(c-1)[5]:'gold'))[o[0],o[1]]=[o[1],o[0]];   // gretimi dešimtukai – su skirtinga naujove
+  const a=o[k%6],P=PAIR2[a],out=[a,P[c%9]],rd=Math.floor(c/9);
+  if(rd){const x=P[(c+(rd-1)%8+1)%9];if(!clash2(x,out[1]))out.push(x)}   // kai visos poros jau buvo – po tris
+  return out}
+function s2Of(L){const n=L-S2,b=Math.floor((n-1)/10),pos=(n-1)%10;
+  return {n,b,pos,ch:Math.floor(b/6),feat:feat2(b),kind:pos===4?(b%2?'puzzle':'sprint'):pos===8?(b%6===5?'big':'boss'):pos===9?'prize':'n'}}
+const IN_SPRINT=['dept','cat','shut','truck','gold'],IN_PUZZLE=[...IN_SPRINT,'night','small','lock','frozen'];
+function mechs2(L){const I=s2Of(L);if(I.kind==='prize')return [];   // pirmos – dešimtuko poros kliūtys, toliau – priemaišos
+  if(I.kind==='sprint')return I.feat.filter(m=>IN_SPRINT.includes(m)).slice(0,1);
+  if(I.kind==='puzzle')return I.feat.filter(m=>IN_PUZZLE.includes(m));
+  let ex=[0,0,0,1,0,1,0,I.b<6?2:1,I.kind==='big'?3:2][I.pos]+(I.ch>2&&(I.pos===5||I.pos===7)?1:0);   // kiek kliūčių pridedam prie dešimtuko poros
+  const on=I.feat.slice(),pool=shuffle([...MECH_ORDER,...NEW2.slice(0,I.b<6?I.b:6)],rng(L*911+29));
+  for(const m of pool){if(ex<=0)break;if(on.includes(m)||on.some(x=>clash2(x,m)))continue;on.push(m);ex--}
+  return on}
+function params2(L,less=0){   // less – kiek priemaišų atsisakyti, jei su visomis lygio sudėlioti nepavyko
+  const I=s2Of(L),kd=I.kind,c=Math.min(I.ch,8),pr=rng(L*1013+11),m0=mechs2(L),ms=m0.slice(0,Math.max(1,m0.length-less)),on=new Set(ms),big=kd==='big',boss=big||kd==='boss',sp=kd==='sprint',pz=kd==='puzzle',pz_=kd==='prize';
+  const D=pz_?.2:Math.min(1,(pz?.72:.42)+I.pos*.03+c*.04+(big?.12:boss?.06:0)),f=Math.min(1,.5+D*.5);
+  // lygiai nebeilgėja be galo: įprasti 9–21 trejetas, bosai iki 25 (pirmajame sezone – iki 50)
+  let K=sp?8+Math.min(2,c>>1):pz?6+Math.min(2,c>>2):pz_?18:[9,11,13,15,0,16,11,18,20][I.pos]+(I.pos===0||I.pos===6?0:Math.min(c,3))+(big?2:0);
+  if(on.has('night'))K=Math.min(K,boss?15:pz?6:11);   // tamsoje – mažiau prekių
+  let depth=sp||pz?2:K>=16&&!pz_?4:3;const N=3*K;
+  const conv=on.has('conv')?3+(D>.7?1:0):0,elev=on.has('elev')?3:0,small=on.has('small')?1+(D>.6?1:0):0;
+  const more=on.has('cat')||on.has('shut')?1:0;   // katinui ir žaliuzėms – viena lentyna daugiau
+  let S=Math.max(pz?4:5,Math.ceil(N/(3*depth*.8)),conv+elev?conv+elev+(conv&&elev?3:2):0)+more;if(S>11)S=11;
+  const free=pz?2:Math.max(3,Math.round(S*(.75-D*.35)));
+  const lockN=on.has('lock')?(K>=14?2:1):0,lockAt=[];for(let i=0;i<lockN;i++)lockAt.push(Math.max(2,Math.min(K-3,2+i*2+Math.floor(pr()*2)+(boss?1:0))));
+  const mech={on:ms,lockN,lockAt,frozen:on.has('frozen')?.1+.1*f:0,hidden:on.has('hidden')?.25+.2*f:0,dark:on.has('dark'),small,conv,elev,
+    orders:on.has('orders'),perish:on.has('perish')?.16+.08*f:0,convSpd:(16+D*14)*(pr()<.5?1:-1),elevSpd:12+D*10,
+    dept:on.has('dept')?1+(K>=15?1:0):0,cat:on.has('cat')?1+(boss&&K>=20?1:0):0,shut:on.has('shut')?1+(K>=14?1:0):0,night:on.has('night'),truck:on.has('truck'),gold:on.has('gold')?1+(K>=16?1:0):0};
+  const slow=mech.night?1.4:1,time=pz_?45:Math.max(75,Math.round((N*(big?3:boss?3.3:3.8)+28)*slow));
+  return {L,ll:20,c:I.ch,K,T:K,N,S,depth,free,time,parTime:Math.round((N*1.8+8)*slow),boss,big,easy:I.pos===6,D,mech,items:null,chalOn:!pz_,ev:false,s2:true,kind:kd,puz:pz,prize:pz_,sprint:sp}}
+/* sprendimo eiga: kada liečiama kiekviena lentyna, kas ir kada į ją dedama, kur išvalomi trejetai, kada atsiveria sluoksniai */
+function flow2(sh,sol){const sim=sh.map(s=>({cap:s.cap,li:0,lay:s.layers,fr:s.layers[0].slice()})),use=sh.map(()=>[]),put=sh.map(()=>[]),clr=sh.map(()=>[]),act=sh.map(()=>[0]),first=new Map();
+  sol.forEach((o,i)=>{const A=sim[o.a],B=sim[o.b],x=A.fr[o.ia];o.t=x.t;if(!first.has(x))first.set(x,i);use[o.a].push(i);use[o.b].push(i);put[o.b].push(x.t);B.fr[o.ib]=x;A.fr[o.ia]=null;
+    const f=B.fr;if(B.cap===3&&f.every(Boolean)&&f[0].t===f[1].t&&f[1].t===f[2].t){f.forEach(y=>{if(!first.has(y))first.set(y,i)});clr[o.b].push(i);B.fr=[null,null,null]}
+    for(const q of [o.a,o.b]){const s=sim[q];while(s.fr.every(v=>!v)&&s.li+1<s.lay.length){s.li++;s.fr=s.lay[s.li].slice();act[q][s.li]=i+1}}});
+  return {use,put,clr,act,first}}
+/* uždeda naujas kliūtis taip, kad žinomas sprendimas liktų teisingas; null – šiam variantui netinka, bandom kitą */
+const CAP2={n:55,sprint:30,puzzle:30,prize:60,boss:70,big:70};   // ilgiausias leistinas sprendimas (ėjimais): pirmo sezono pabaigoje vidutiniškai 83
+function dress2(p,res,r){
+  const M=p.mech,sh=res.sh,sol=res.sol,n=sh.length,len=sol.length;if(len>CAP2[p.kind])return null;
+  const ex=planExtras(p,res,r),F=flow2(sh,sol),all=sh.map((s,i)=>i);
+  const has=sh.map((s,i)=>new Set([...s.layers.flat().filter(Boolean).map(c=>c.t),...F.put[i]]));
+  // žaliuzės: lentyna uždaryta, kol nesudėtas trejetas lentynoje su mygtuku – sprendime tai įvyksta anksčiau, nei jos prireikia
+  if(M.shut){const cand=[],btn=new Set();all.forEach(i=>{const s=sh[i];if(s.lock||s.mv||!F.use[i].length||F.use[i][0]<Math.min(7,len*.15))return;
+      all.forEach(j=>{const b=sh[j];if(j!==i&&b.cap===3&&!b.lock&&!b.mv&&F.clr[j].length&&F.clr[j][0]<F.use[i][0])cand.push([i,j])})});
+    let k=0;for(const [i,j] of shuffle(cand,r)){if(k>=M.shut)break;if(sh[i].shut||sh[j].shut||btn.has(i)||btn.has(j))continue;sh[i].shut={by:j,c:k++};btn.add(j)}
+    if(!k)return null}
+  // katinas: kas kelis ėjimus vis kita lentyna, kurios sprendimui tuo metu nereikia (dažniausiai – tokia, kurios prireiks netrukus)
+  const cats=[],cn=M.cat?(r()<.65?3:4):0;
+  for(let q=0;q<M.cat;q++){const path=[];let last=-1,rest=0;
+    for(let t=0,j=0;t<len;t+=cn,j++){const fr=all.filter(i=>i!==last&&!sh[i].shut&&!sh[i].lock&&!cats.some(c=>c.path[j]===i)&&!F.use[i].some(u=>u>=t&&u<t+cn));
+      if(!fr.length){if(++rest>len/cn/4)break;path.push(last=-1);continue}   // visur triūsiama – katinas trumpam nueina pagulėti ant grindų
+      const soon=fr.filter(i=>F.use[i].some(u=>u>=t+cn&&u<t+cn*3)),a=soon.length&&r()<.8?soon:fr;last=a[Math.floor(r()*a.length)];path.push(last)}
+    if(path.length*cn<len){if(q)break;return null}
+    cats.push({path,n:cn,off:0})}
+  // skyriai: lentyna, į kurią sprendimas deda ir kurioje guli tik kelios rūšys – toms rūšims parenkamos vieno skyriaus prekės
+  const dep=[];if(M.dept){const ok=all.filter(i=>sh[i].cap===3&&!sh[i].lock&&!sh[i].shut&&F.put[i].length>=2&&has[i].size>=2);
+    for(const i of shuffle(ok,r)){if(dep.length>=M.dept)break;if(dep.some(d=>[...has[d.i]].some(t=>has[i].has(t))))continue;
+      const k=shuffle(Object.keys(DEPTS),r).find(k=>DEPTS[k].items.length>=has[i].size&&!dep.some(d=>DEPTS[d.k].near.some(x=>DEPTS[k].items.includes(x))||DEPTS[k].near.some(x=>DEPTS[d.k].items.includes(x))));
+      if(k){dep.push({i,k});sh[i].dept=k}}
+    if(!dep.length)return null}
+  // prekės: skyrių rūšims – jų prekės, kitoms – temos ir dalis iš bet kur
+  const items=new Array(p.K).fill(null),W=theme2(p.L),ban=new Set(dep.flatMap(d=>[...DEPTS[d.k].near,...DEPTS[d.k].items]));
+  dep.forEach(({i,k})=>{const a=shuffle(DEPTS[k].items.slice(),r);let j=0;has[i].forEach(t=>{items[t]=a[j++]})});
+  const own=shuffle(W.items.filter(x=>!ban.has(x)),r),oth=shuffle([...ALL_GOODS,...NEW_GOODS].filter(x=>!ban.has(x)&&!W.items.includes(x)),r),mix=Math.round(p.K*.25);
+  const pool=[...new Set([...own.slice(0,Math.max(0,p.K-mix)),...oth.slice(0,mix),...own,...oth])];let q=0;for(let t=0;t<p.K;t++)if(!items[t])items[t]=pool[q++];
+  // pristatymas: dalis prekių iš pradžių neguli lentynose, o atvažiuoja kas kelis ėjimus – į tas pačias vietas, kurios sprendimui lieka laisvos
+  let drops=null;if(M.truck){drops=[];const e=p.sprint?4:5+Math.floor(r()*2),taken=new Set(),max=Math.round(p.N*.34);
+    for(let t=e-1;t<len*.72&&taken.size<max;t+=e){const cand=[];
+      all.forEach(i=>{const s=sh[i];if(s.lock||s.shut||s.mv)return;s.layers.forEach((l,li)=>{const a=F.act[i][li];if(a==null||a>t)return;
+        l.forEach((c,k)=>{if(!c||c.thr||c.hid||taken.has(c)||!(F.first.get(c)>t+1))return;if(l.some(x=>x&&x!==c&&!taken.has(x)&&F.first.get(x)>t))cand.push({i,li,k,c})})})});
+      const it=[];for(const x of shuffle(cand,r)){if(it.length>=(p.K>=14?3:2))break;const l=sh[x.i].layers[x.li];if(it.some(y=>y.t===x.c.t)||l.filter(y=>y&&!taken.has(y)).length<2)continue;taken.add(x.c);it.push({t:x.c.t,s:x.i,k:x.k})}
+      if(it.length)drops.push({at:t+1,it})}
+    if(drops.length<2)return null;
+    sh.forEach(s=>{s.layers=s.layers.map(l=>l.map(c=>taken.has(c)?null:c));s.front=s.layers[0].slice()})}
+  const lv={...p,sh,sol,items,parMoves:ex.parMoves||len+Math.max(2,Math.round(len*.1)),parTime:ex.parTime||p.parTime,orders:ex.orders,targets:ex.targets,perish:ex.perish,maxMoves:ex.maxMoves||0,okMoves:ex.okMoves||0,night:M.night,cats:cats.length?cats:null,drops};
+  if(p.puz)lv.maxMoves=999;
+  if(p.sprint){lv.time=Math.round(len*2.6+12);lv.parTime=Math.round(lv.time*.66)}   // sprintas: apie pustrečios sekundės ėjimui
+  let g=playSol(lv);if(!g)return null;
+  // džokeris: papildoma prekė laisvoje vietoje, kur sprendimui netrukdo
+  if(M.gold){lv.jk=p.K;items[p.K]=JOKER;const cand=[];all.forEach(i=>{const s=sh[i];if(s.cap===3&&!s.shut&&!s.lock)s.layers.forEach((l,li)=>l.forEach((c,k)=>{if(!c)cand.push([i,li,k])}))});shuffle(cand,r);
+    if(s2Of(p.L).pos<2)cand.sort((a,b)=>a[1]-b[1]);   // pirmuose lygiuose džokeris matomas iškart
+    let k=0,tr=0;for(const [i,li,sl] of cand){if(k>=M.gold||tr++>24)break;const c={t:p.K,thr:0,hid:false},s=sh[i];s.layers[li][sl]=c;if(!li)s.front[sl]=c;const h=playSol(lv);if(h){g=h;k++}else{s.layers[li][sl]=null;if(!li)s.front[sl]=null}}
+    if(!k)return null}
+  g=playSol(lv,1);if(!new Game(p.L,copy2(lv)).solRun(0))return null;   // sprendimas turi tikti ir pagal prekių rūšis (taip jį naudoja užuominos)
+  lv.first=g.firstType;
+  if(p.puz){const b=bestLen(lv);if(!b)return null;lv.parMoves=b;lv.maxMoves=b+Math.max(4,Math.round(b*.35));lv.okMoves=b+Math.max(1,Math.round((lv.maxMoves-b)/2))}   // galvosūkio norma – iš trumpiausio rasto kelio
+  return lv}
+/* lygis sužaidžiamas pagal tas pačias taisykles kaip žmogui; null – sprendimas nebetinka */
+const copy2=lv=>({...lv,dry:1,sh:JSON.parse(JSON.stringify(lv.sh)),cats:lv.cats&&lv.cats.map(c=>({...c})),drops:lv.drops&&JSON.parse(JSON.stringify(lv.drops))});
+function playSol(lv,rec){const g=new Game(lv.L,copy2(lv));let t=0;for(const o of lv.sol){if(g.won())break;if(rec){const c=g.sh[o.a].front[o.ia];if(c)o.t=c.t}if(!g.move(o.a,o.ia,o.b,o.ib,t+=9000))return null}
+  return g.won()&&(!g.moveMode||g.moves<=g.maxMoves)?g:null}
+/* trumpiausias kelias galvosūkiui: paieška ribojama tik būsenų skaičiumi (ne laiku), kad visuose telefonuose išeitų tas pats */
+function bestLen(lv){const s0=playSol(lv);if(!s0)return 0;const b=s0.moves,g=new Game(lv.L,copy2(lv));let t=0,left=0,pl=null,bk=null;
+  while(!g.won()&&g.moves<b){
+    if(!left){const {st,opt}=g.solverState();pl=solveB(st,PUZ_N,24,0);if(!pl||!pl.length)return b;left=pl.partial?Math.min(3,pl.length):pl.length;bk=x=>opt&&opt.back&&opt.back.has(x)?opt.back.get(x):x}
+    const m=pl.shift(),tt=bk(m.t);left--;const ia=g.sh[m.a].front.findIndex(c=>c&&c.t===tt&&g.movable(c)),ev=ia<0?null:g.move(m.a,ia,m.b,null,t+=9000);if(!ev)return b;if(ev.drop||ev.catRun||ev.shutAll)left=0}
+  return g.won()?Math.min(b,g.moves):b}
+const PUZ_N=700,PRIZE=[6,10,14];   // prizinio lygio žvaigždutės – pagal sudėtus trejetus
+function generate2(L){const n=mechs2(L).length;let p;
+  for(let less=0;less<Math.max(1,n);less++){p=params2(L,less);   // jei su visomis kliūtimis nepavyksta – po vieną atsisakom priemaišų
+    for(let at=0;at<50;at++){const res=buildRev(p,rng(L*7919+at*104729+13+less));if(!res)continue;
+      if(res.sh.reduce((a,s)=>a+s.front.filter(x=>!x).length,0)<(p.puz?2:3))continue;
+      const lv=dress2(p,res,rng(L*5303+at*7001+17+less));if(lv)return lv}}
+  // tokio lygio neturėtų būti (patikrinti visi iki 9999); dėl visa ko – paprastas lygis be kliūčių
+  const q={...p,mech:{...p.mech,on:[],lockN:0,lockAt:[],frozen:0,hidden:0,dark:false,small:0,conv:0,elev:0,orders:false,perish:0,dept:0,cat:0,shut:0,night:false,truck:false,gold:0},plain:true};
+  for(let at=0;;at++){const res=buildRev(q,rng(L*7919+at*104729+14)),lv=res&&dress2(q,res,rng(L*5303+at*7001+18));if(lv)return lv}}
 /* --- sprendėjas: DFS su euristika ir aplankytų būsenų atmintimi (sugedusios prekės – nejudinamos kliūtys) --- */
-function toS(sh,m,opt){let r=0,jn=0;const res=opt&&opt.res,goal=opt&&opt.goal;if(opt)opt.back=new Map();
-  const J=c=>{if(c.t<0)return {t:-1000-(jn++),thr:1e9};if(res&&res.has(c.t)){const id=-5000-(jn++);opt.back.set(id,c.t);return {t:id,thr:c.thr}}return {t:c.t,thr:c.thr}};
+function toS(sh,m,opt){let r=0,jn=0;const res=opt&&opt.res,goal=opt&&opt.goal,G2=opt&&opt.g;if(opt)opt.back=new Map();
+  const J=c=>{if(c.t<0)return {t:-1000-(jn++),thr:1e9};if(res&&res.has(c.t)){const id=-5000-(jn++);opt.back.set(id,c.t);return {t:id,thr:c.thr,o:c.t}}return {t:c.t,thr:c.thr}};
   const cnt=c=>c.t>=0&&(!goal||goal.has(c.t))?1:0;
-  const o={m,goal:goal||null,sh:sh.map(s=>{const lay=s.layers.map(l=>l.filter(Boolean).map(J));const fr=s.front.filter(Boolean).map(J);
-  r+=fr.reduce((a,c)=>a+cnt(c),0);for(let k=s.li+1;k<lay.length;k++)r+=lay[k].reduce((a,c)=>a+cnt(c),0);return {cap:s.cap,lock:s.lock,li:s.li,lay,fr}})};o.r=r;return o}
-function sKey(s){let k=s.m+'|';for(const x of s.sh){k+=x.li+':'+x.fr.map(c=>c.thr>s.m?c.t+'f'+c.thr:c.t).sort().join(',')+'/'}return k}
-function sMoves(s){const out=[],m=s.m,S=s.sh;
-  for(let a=0;a<S.length;a++){const A=S[a];if(A.lock>m||!A.fr.length)continue;
+  const o={m,goal:goal||null,sh:sh.map((s,i)=>{const lay=s.layers.map(l=>l.filter(Boolean).map(J));const fr=s.front.filter(Boolean).map(J);
+  r+=fr.reduce((a,c)=>a+cnt(c),0);for(let k=s.li+1;k<lay.length;k++)r+=lay[k].reduce((a,c)=>a+cnt(c),0);const x={cap:s.cap,lock:s.lock,li:s.li,lay,fr};if(s.dept)x.dp=t=>G2.fits(i,t);if(s.shut)x.st=s.shut.by+1;return x})};o.r=r;return o}
+const catsAt=s=>s.cats.map(c=>c.path[(Math.floor(s.mv/c.n)+c.off)%c.path.length]);
+function sKey(s){let k=s.m+'|'+(s.cats?s.mv+'|':'');for(const x of s.sh){k+=(x.st?'z':'')+x.li+':'+x.fr.map(c=>c.thr>s.m?c.t+'f'+c.thr:c.t).sort().join(',')+'/'}return k}
+function sMoves(s){const out=[],m=s.m,S=s.sh,ct=s.cats&&(s.goal||s.r+s.rx>6)?catsAt(s):null,btn=new Set();for(const x of S)if(x.st)btn.add(x.st-1);
+  for(let a=0;a<S.length;a++){const A=S[a];if(A.lock>m||!A.fr.length||A.st||ct&&ct.includes(a))continue;
     const seenT=new Set(),lastA=A.li>=A.lay.length-1;
     for(const c of A.fr){if(c.thr>m||seenT.has(c.t))continue;seenT.add(c.t);const t=c.t,cA=A.fr.filter(x=>x.t===t).length,allSame=A.fr.every(x=>x.t===t);
       let emptySeen=new Set();
-      for(let b=0;b<S.length;b++){if(b===a)continue;const B=S[b];if(B.lock>m||B.fr.length>=B.cap)continue;
-        if(!B.fr.length){if(lastA&&allSame)continue;const ek=B.cap+'_'+(B.li>=B.lay.length-1);if(emptySeen.has(ek))continue;emptySeen.add(ek)}
+      for(let b=0;b<S.length;b++){if(b===a)continue;const B=S[b];if(B.lock>m||B.fr.length>=B.cap||B.st||ct&&ct.includes(b)||B.dp&&!B.dp(c.o==null?t:c.o))continue;
+        if(!B.fr.length){if(lastA&&allSame&&!A.dp&&!btn.has(b))continue;const ek=B.cap+'_'+(B.li>=B.lay.length-1)+(B.dp||btn.has(b)?'_'+b:'');if(emptySeen.has(ek))continue;emptySeen.add(ek)}
         const cB=B.fr.filter(x=>x.t===t).length;let sc=0;
         if(B.cap===3&&cB===2&&B.fr.length===2)sc=1000;
         else{if(A.fr.length===1&&!lastA)sc+=40;if(A.fr.length===1)sc+=15;if(cB&&cB===B.fr.length)sc+=30+cB*5;else if(cB)sc+=10;if(!cB&&B.fr.length)sc-=25;if(cA>=2)sc-=30;if(B.cap<3)sc-=12;if(!B.fr.length)sc-=5}
@@ -572,23 +787,29 @@ function sMoves(s){const out=[],m=s.m,S=s.sh;
   out.sort((x,y)=>y.sc-x.sc);return out}
 function sApply(s,mv){const S=s.sh.slice(),A={...S[mv.a],fr:S[mv.a].fr.slice()},B={...S[mv.b],fr:S[mv.b].fr.slice()};S[mv.a]=A;S[mv.b]=B;
   const i=A.fr.findIndex(c=>c.t===mv.t&&c.thr<=s.m);const c=A.fr.splice(i,1)[0];B.fr.push(c);let m=s.m,r=s.r;
-  if(B.cap===3&&B.fr.length===3&&B.fr[0].t===B.fr[1].t&&B.fr[1].t===B.fr[2].t){B.fr=[];m++;if(!s.goal||s.goal.has(mv.t))r-=3}
+  if(B.cap===3&&B.fr.length===3&&B.fr[0].t===B.fr[1].t&&B.fr[1].t===B.fr[2].t){B.fr=[];m++;if(!s.goal||s.goal.has(mv.t))r-=3;S.forEach((x,i)=>{if(x.st===mv.b+1)S[i]={...x,st:0}})}
   for(const X of [A,B])while(!X.fr.length&&X.li+1<X.lay.length){X.li++;X.fr=X.lay[X.li].slice()}
-  return {m,r,sh:S,goal:s.goal}}
+  const o={m,r,sh:S,goal:s.goal};if(s.cats){o.cats=s.cats;o.mv=s.mv+1;o.rx=s.rx}return o}
 function solve(s0,limit){const seen=new Set(),path=[];let nodes=0;
   const rec=s=>{if(s.r===0)return true;if(++nodes>limit)return false;const k=sKey(s);if(seen.has(k))return false;seen.add(k);
     for(const mv of sMoves(s)){path.push(mv);if(rec(sApply(s,mv)))return true;path.pop();if(nodes>limit)return false}return false};
   return rec(s0)?path.slice():null}
 // trumpo kelio paieška užuominoms: svertinė A* (g + 2·h), nagrinėjami tik geriausi ėjimai; h – kiek dar mažiausiai trūksta ėjimų tikslinėms prekėms
-function hEst(s){const best=new Map(),seen=new Set();let need=0;   // + užšalusios prekės ir užrakintos lentynos: reikia dar tiek išvalymų
+/* kiek dar ėjimų iki trejeto lentynoje su mygtuku b (žaliuzėms pakelti): renkamės pigiausią rūšį, kurios visos prekės – ne už žaliuzių */
+function btnEst(s,b){const B=s.sh[b],cnt=new Map(),dig=new Map(),bad=new Set();
+  for(const X of s.sh){const out=!X.st&&X.lock<=s.m;for(const c of X.fr)if(c.t>=0){if(!out||c.thr>s.m)bad.add(c.t);cnt.set(c.t,(cnt.get(c.t)||0)+1)}let up=X.fr.length;
+    for(let k=X.li+1;k<X.lay.length;k++){for(const c of X.lay[k])if(c.t>=0){if(!out||c.thr>s.m)bad.add(c.t);dig.set(c.t,(dig.get(c.t)||0)+up)}up+=X.lay[k].length}}
+  let best=12;const ts=new Set([...cnt.keys(),...dig.keys()]);for(const t of ts){if(bad.has(t)||B.dp&&!B.dp(t))continue;const n=B.fr.filter(c=>c.t===t).length,v=3-n+(B.fr.length-n)+(dig.get(t)||0);if(v<best)best=v}
+  return 1+best}
+function hEst(s){const best=new Map(),seen=new Set();let need=0,shut=0;   // + užšalusios prekės ir užrakintos lentynos: reikia dar tiek išvalymų
   const G=c=>c.t>=0&&(!s.goal||s.goal.has(c.t));
   const dig=new Map(),fr=new Map();   // dig: pigiausias atkasimas (kiek prekių reikia patraukti), kai prekė giliau
   for(const B of s.sh){const loc=new Map();let has=false;for(const c of B.fr){if(!G(c))continue;seen.add(c.t);has=true;if(c.thr>need)need=c.thr;fr.set(c.t,(fr.get(c.t)||0)+1);if(B.cap===3&&c.thr<=s.m)loc.set(c.t,(loc.get(c.t)||0)+1)}
     for(const [t,n] of loc)if(n>(best.get(t)||0))best.set(t,n);
     let above=B.fr.length;
     for(let k=B.li+1;k<B.lay.length;k++){for(const c of B.lay[k])if(G(c)){seen.add(c.t);has=true;if(c.thr>need)need=c.thr;if(!dig.has(c.t)||above<dig.get(c.t))dig.set(c.t,above)}above+=B.lay[k].length}
-    if(has&&B.lock>need)need=B.lock}
-  let h=0;for(const t of seen){h+=3-(best.get(t)||0);if((fr.get(t)||0)<3&&dig.has(t))h+=dig.get(t)}return h+2*Math.max(0,need-s.m)}
+    if(has&&B.lock>need)need=B.lock;if(has&&B.st)shut+=btnEst(s,B.st-1)}
+  let h=0;for(const t of seen){h+=3-(best.get(t)||0);if((fr.get(t)||0)<3&&dig.has(t))h+=dig.get(t)}return h+2*Math.max(0,need-s.m)+shut}
 const HINT={n:6000,k:24,ms:450};
 // vaikų būsenos nelaikomos atmintyje: eilėje tik tėvas + ėjimas, būsena perskaičiuojama ją išėmus (kad užtektų atminties telefone)
 function solveB(s0,limit,K,ms){if(s0.r===0)return [];const t0=Date.now();let bestN=null;
@@ -598,8 +819,8 @@ function solveB(s0,limit,K,ms){if(s0.r===0)return [];const t0=Date.now();let bes
   const pathOf=nd=>{const path=[];for(let x=nd;x.p;x=x.p)path.push(x.mv);return path.reverse()};
   while(H.length&&n++<limit){if(ms&&(n&63)===0&&Date.now()-t0>ms)break;const nd=pop();if(!nd.s)nd.s=sApply(nd.p.s,nd.mv);
     if(nd.s.r===0)return pathOf(nd);
-    if(nd.p&&(!bestN||nd.h<bestN.h||(nd.h===bestN.h&&nd.g<bestN.nd.g)))bestN={h:nd.h,nd};
     const mvs=sMoves(nd.s);let k=0;
+    if(nd.p&&mvs.length&&(!bestN||nd.h<bestN.h||(nd.h===bestN.h&&nd.g<bestN.nd.g)))bestN={h:nd.h,nd};   // aklavietė (nebėra ėjimų) – ne kelias
     for(const mv of mvs){if(k>=(K||14))break;const c=sApply(nd.s,mv),key=sKey(c),g=nd.g+1;if(seen.has(key)&&seen.get(key)<=g)continue;seen.set(key,g);k++;
       const h=hEst(c);push({s:c.r===0?c:null,g,f:g+2*h,h,p:nd,mv})}}
   if(bestN&&bestN.h<h0){const p=pathOf(bestN.nd);p.partial=true;return p}   // pilno kelio nerado – bent jau kelias arčiau tikslo
@@ -608,13 +829,14 @@ function solveB(s0,limit,K,ms){if(s0.r===0)return [];const t0=Date.now();let bes
 const isTriF=f=>f.length===3&&f.every(Boolean)&&f[0].t>=0&&f[0].t===f[1].t&&f[1].t===f[2].t;
 function fnv(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193)}return (h>>>0).toString(36)}
 class Game{
-  constructor(L){const g=generate(L);Object.assign(this,g);this.status='play';this.moves=0;this.m=0;this.combo=0;this.maxCombo=0;this.lastMatch=-1e9;this.hist=[];this.used=0;this.firstType=null;
-    this.el=0;this.started=false;this.freeze=0;this.extraT=0;this.cleared=0;this.ct=[];this.spoiled=0;this.moveMode=!!this.orders;this.extraMv=0;
+  constructor(L,pre){const g=pre||generate(L);Object.assign(this,g);this.status='play';this.moves=0;this.m=0;this.combo=0;this.maxCombo=0;this.lastMatch=-1e9;this.hist=[];this.used=0;this.firstType=null;
+    this.el=0;this.started=false;this.freeze=0;this.extraT=0;this.cleared=0;this.ct=[];this.spoiled=0;this.moveMode=!!this.orders||!!this.puz;this.extraMv=0;if(this.drops){this.tk=0;this.pend=[]}
     this.ps={};for(const t in this.perish)this.ps[t]={left:this.perish[t]*1000,sp:0};
-    this.fp=fnv(JSON.stringify([this.sh,this.orders||0,this.perish||0,this.time,this.maxMoves||0]));   // lygio „pirštų atspaudas“: nebaigtas lygis tęsiamas tik jei lygis nepasikeitė
+    if(this.dry)return;   // lygio tikrinimui (playSol) daugiau nieko nereikia
+    this.fp=fnv(JSON.stringify([this.sh,this.orders||0,this.perish||0,this.time,this.maxMoves||0])+(this.s2?JSON.stringify([this.cats,this.drops,this.items]):''));   // lygio „pirštų atspaudas“: nebaigtas lygis tęsiamas tik jei lygis nepasikeitė
     const r=rng(L*31+7);
-    if(this.chalOn){const ct=['combo','first','noboost'][Math.floor(r()*3)];
-      this.chal=ct==='combo'?{type:'combo',n:this.K>=10?3:2}:ct==='first'?{type:'first',t:simSol(this.sh,this.sol).order[0]}:{type:'noboost'}}else this.chal=null}   // „pirmą išvalyk“ – ta rūšis, kurią sprendimas išvalo pirmą, todėl visada įmanoma
+    if(this.chalOn){const ct=(this.puz?['first','noboost','first']:['combo','first','noboost'])[Math.floor(r()*3)];
+      this.chal=ct==='combo'?{type:'combo',n:this.K>=10?3:2}:ct==='first'?{type:'first',t:this.s2?this.first:simSol(this.sh,this.sol).order[0]}:{type:'noboost'}}else this.chal=null}   // „pirmą išvalyk“ – ta rūšis, kurią sprendimas išvalo pirmą, todėl visada įmanoma
   get timeLimit(){return this.time+this.extraT}
   get moveLimit(){return this.maxMoves+this.extraMv}
   movesLeft(){return this.moveLimit-this.moves}
@@ -622,27 +844,38 @@ class Game{
   reserved(t){if(!this.orders||this.ct.includes(t))return false;const ai=this.activeIdx();if(ai<0)return false;   // būsimo pirkėjo prekė – kol kas neišsivalo
     for(let j=ai+1;j<this.orders.length;j++)if(this.orders[j].ts.includes(t))return true;return false}
   wanted(t){const ai=this.activeIdx();return ai>=0&&this.orders[ai].ts.includes(t)&&!this.ct.includes(t)}
-  remaining(){let r=0;const n=c=>c&&c.t>=0?1:0;for(const s of this.sh){r+=s.front.reduce((a,c)=>a+n(c),0);for(let k=s.li+1;k<s.layers.length;k++)r+=s.layers[k].reduce((a,c)=>a+n(c),0)}return r}
+  remaining(){let r=this.drops?this.coming().length:0;const n=c=>c&&c.t>=0&&c.t!==this.jk?1:0;for(const s of this.sh){r+=s.front.reduce((a,c)=>a+n(c),0);for(let k=s.li+1;k<s.layers.length;k++)r+=s.layers[k].reduce((a,c)=>a+n(c),0)}return r}
   won(){return this.targets?this.targets.every(t=>this.ct.includes(t)):this.remaining()===0}
   ordersLeft(){return this.orders?this.orders.filter(o=>!o.ts.every(t=>this.ct.includes(t))).length:0}
   progress(){if(this.targets)return this.targets.filter(t=>this.ct.includes(t)).length/this.targets.length;const tot=this.N-this.spoiled;return tot>0?this.cleared/tot:1}
-  unlocked(i){return this.m>=this.sh[i].lock}
+  unlocked(i){const s=this.sh[i];return this.m>=s.lock&&!s.shut&&!(this.cats&&this.catOn(i))}   // ar lentyna dabar pasiekiama (neužrakinta, be žaliuzių ir be katino)
+  /* katinas: vieta priklauso tik nuo ėjimų skaičiaus; d – kelintas šuolis į priekį */
+  catPos(q,d=0){const c=this.cats[q];return c.path[(Math.floor(this.moves/c.n)+c.off+d)%c.path.length]}
+  catsUp(){return !!this.cats&&this.N-this.spoiled-this.cleared>6}   // lygio gale (liko du trejetai) katinas nueina miegoti – kad nereikėtų jo laukti
+  catOn(i){if(this.catsUp())for(let q=0;q<this.cats.length;q++)if(this.catPos(q)===i)return true;return false}
+  catIn(q){const c=this.cats[q];return c.n-this.moves%c.n}
+  fits(b,t){const k=this.sh[b].dept;return !k||t===this.jk||DEPTS[k].items.includes(this.items[t])}   // skyrius priima tik savo prekes (ir džokerį)
+  coming(){const a=this.pend.slice();for(let k=this.tk;k<this.drops.length;k++)a.push(...this.drops[k].it);return a}   // dar neatvežtos prekės
+  nextDrop(){for(let k=this.tk;k<this.drops.length;k++)if(this.drops[k].it.length)return this.drops[k];return null}
+  nextIn(){const d=this.nextDrop();return d?Math.max(1,d.at-this.moves):0}
+  jokersLeft(){if(this.jk==null)return 0;let n=0;this.sh.forEach(s=>{s.front.forEach(c=>{if(c&&c.t===this.jk)n++});for(let k=s.li+1;k<s.layers.length;k++)s.layers[k].forEach(c=>{if(c&&c.t===this.jk)n++})});return n}
+  freeCells(){return this.sh.reduce((a,s,i)=>a+(this.unlocked(i)?s.front.filter(x=>!x).length:0),0)}
   movable(c){return !!c&&c.t>=0&&c.thr<=this.m}
-  canDrop(b){return this.unlocked(b)&&this.sh[b].front.some(x=>!x)}
-  snap(){return JSON.stringify({sh:this.sh,m:this.m,moves:this.moves,cleared:this.cleared,ct:this.ct,ps:this.ps,spoiled:this.spoiled})}
-  restore(s){this.hp=null;this.lastMv=null;const o=JSON.parse(s);this.sh=o.sh;this.m=o.m;this.moves=o.moves;this.cleared=o.cleared;this.ct=o.ct;this.ps=o.ps;this.spoiled=o.spoiled}
+  canDrop(b,t){return this.unlocked(b)&&this.sh[b].front.some(x=>!x)&&(t==null||this.fits(b,t))}
+  snap(){const o={sh:this.sh,m:this.m,moves:this.moves,cleared:this.cleared,ct:this.ct,ps:this.ps,spoiled:this.spoiled};if(this.drops){o.tk=this.tk;o.pend=this.pend}if(this.cats)o.co=this.cats.map(c=>c.off);return JSON.stringify(o)}
+  restore(s){this.hp=null;this.lastMv=null;const o=JSON.parse(s);this.sh=o.sh;this.m=o.m;this.moves=o.moves;this.cleared=o.cleared;this.ct=o.ct;this.ps=o.ps;this.spoiled=o.spoiled;if(this.drops){this.tk=o.tk||0;this.pend=o.pend||[]}if(this.cats&&o.co)this.cats.forEach((c,i)=>c.off=o.co[i]||0)}
   junkAt(){for(let i=0;i<this.sh.length;i++){if(!this.unlocked(i))continue;const k=this.sh[i].front.findIndex(c=>c&&c.t<0);if(k>=0)return [i,k]}return null}
-  hasMove(){if(this.junkAt())return true;for(let a=0;a<this.sh.length;a++){if(!this.unlocked(a)||!this.sh[a].front.some(c=>this.movable(c)))continue;for(let b=0;b<this.sh.length;b++)if(b!==a&&this.canDrop(b))return true}return false}
+  hasMove(){if(this.junkAt())return true;for(let a=0;a<this.sh.length;a++){if(!this.unlocked(a))continue;for(const c of this.sh[a].front)if(this.movable(c))for(let b=0;b<this.sh.length;b++)if(b!==a&&this.canDrop(b,c.t))return true}return false}
   move(a,ia,b,ib,now){
-    const A=this.sh[a],B=this.sh[b];if(a===b||!this.unlocked(a)||!this.movable(A.front[ia])||!this.canDrop(b))return null;
-    this.hist.push(this.snap());if(this.hist.length>40)this.hist.shift();
+    const A=this.sh[a],B=this.sh[b];if(a===b||!this.unlocked(a)||!this.movable(A.front[ia])||!this.canDrop(b,A.front[ia].t))return null;
+    if(!this.dry){this.hist.push(this.snap());if(this.hist.length>40)this.hist.shift()}
     if(ib==null||B.front[ib])ib=B.front.findIndex(x=>!x);
     const mt=A.front[ia].t;this.lastMv={a,b,t:mt};if(this.hp){const p=this.hp.path[this.hp.i];if(p&&p.a===a&&p.b===b&&p.rt===mt)this.hp.i++;else this.hp=null}
     B.front[ib]=A.front[ia];A.front[ia]=null;this.moves++;
-    const ev={a,ia,b,ib,matched:[],adv:[],thaw:[],unlock:[]};this.resolve(ev,now);return ev}
+    const ev={a,ia,b,ib,matched:[],adv:[],thaw:[],unlock:[]};this.resolve(ev,now);if(this.s2)this.settle(ev,now);return ev}
   trash(s,k,now){const S=this.sh[s],c=S&&S.front[k];if(!c||c.t>=0||!this.unlocked(s))return null;   // sugedusią prekę išmesti į šiukšliadėžę
     this.hp=null;this.hist.push(this.snap());if(this.hist.length>40)this.hist.shift();S.front[k]=null;this.moves++;
-    const ev={trash:[s,k,c.jt],matched:[],adv:[],thaw:[],unlock:[]};this.resolve(ev,now);return ev}
+    const ev={trash:[s,k,c.jt],matched:[],adv:[],thaw:[],unlock:[]};this.resolve(ev,now);if(this.s2)this.settle(ev,now);return ev}
   spoil(t){this.hp=null;let n=0;const f=c=>{if(c&&c.t===t){c.jt=t;c.t=-1;c.thr=0;c.hid=false;n++}};
     this.sh.forEach(s=>{s.front.forEach(f);for(let k=s.li+1;k<s.layers.length;k++)s.layers[k].forEach(f)});this.ps[t].sp=1;this.spoiled+=n;return n}
   tickPerish(dt){const out=[];for(const t in this.ps){const p=this.ps[t],tn=+t;if(p.sp||this.ct.includes(tn))continue;
@@ -652,30 +885,96 @@ class Game{
     // kartojam, nes įvykdžius užsakymą kito pirkėjo jau sudėtas trejetas išsivalo iškart
     for(let again=true;again;){again=false;
       for(let i=0;i<this.sh.length;i++){const s=this.sh[i],f=s.front;
-        if(s.cap===3&&isTriF(f)&&!this.reserved(f[0].t)){ev.matched.push({s:i,t:f[0].t});s.front=[null,null,null];this.m++;this.cleared+=3;this.ct.push(f[0].t);again=true;
-          if(this.firstType==null)this.firstType=f[0].t;
+        const t=s.cap===3?this.triT(f):-1;
+        if(t>=0&&!this.reserved(t)){const jn=this.jk==null?0:f.filter(c=>c.t===this.jk).length;ev.matched.push({s:i,t,jk:jn,js:jn?f.map((c,k)=>c.t===this.jk?k:-1).filter(k=>k>=0):null});s.front=[null,null,null];this.m++;this.cleared+=3;this.ct.push(t);again=true;
+          if(jn)this.pull(t,ev);   // džokeris pakeitė trūkstamą prekę – ji dingsta, kad ir kur būtų
+          this.sh.forEach((x,j)=>{if(x.shut&&x.shut.by===i){delete x.shut;(ev.shut=ev.shut||[]).push(j)}});   // trejetas prie mygtuko – žaliuzės pakyla
+          if(this.firstType==null)this.firstType=t;
           this.combo=now-this.lastMatch<=6000?this.combo+1:1;this.lastMatch=now;this.maxCombo=Math.max(this.maxCombo,this.combo)}}}
     if(this.m>m0){this.sh.forEach(s=>s.front.forEach(c=>{if(c&&c.hid){c.hid=false;c.rev=1}}));
       this.sh.forEach((s,i)=>{if(s.lock>m0&&s.lock<=this.m)ev.unlock.push(i);s.front.forEach((c,k)=>{if(c&&c.thr>m0&&c.thr<=this.m)ev.thaw.push([i,k])})})}
     for(let i=0;i<this.sh.length;i++){const s=this.sh[i];
       while(s.front.every(x=>!x)&&s.li+1<s.layers.length){s.li++;s.front=s.layers[s.li].slice();ev.adv.push(i)}}
     ev.combo=ev.matched.length?this.combo:0;
-    if(ev.adv.length&&this.sh.some(s=>s.cap===3&&isTriF(s.front)&&!this.reserved(s.front[0].t)))this.resolve(ev,now);
+    if(ev.adv.length&&this.sh.some(s=>{const t=s.cap===3?this.triT(s.front):-1;return t>=0&&!this.reserved(t)}))this.resolve(ev,now);
     return ev}
+  /* kokia rūšis lentynoje sudaro trejetą (-1 – jokia); džokeris tinka prie bet ko */
+  triT(f){if(f.length!==3||!f.every(Boolean))return -1;if(this.jk==null)return isTriF(f)?f[0].t:-1;const o=f.filter(c=>c.t!==this.jk);return o.length&&o[0].t>=0&&o.every(c=>c.t===o[0].t)?o[0].t:-1}
+  pull(t,ev){const is=c=>c&&c.t===t;this.sh.forEach((s,i)=>{s.front.forEach((c,k)=>{if(is(c)){s.front[k]=null;(ev.pull=ev.pull||[]).push([i,k])}});
+      for(let k=s.layers.length-1;k>s.li;k--){const l=s.layers[k];if(l.some(is)){s.layers[k]=l.map(c=>is(c)?null:c);if(s.layers[k].every(x=>!x))s.layers.splice(k,1)}}});
+    if(this.drops){this.pend=this.pend.filter(x=>x.t!==t);this.drops.forEach((d,k)=>{if(k>=this.tk)d.it=d.it.filter(x=>x.t!==t)})}}
+  /* ar dar yra rūšis, kurios trejetą įmanoma surinkti neatidarius žaliuzių */
+  canClear(){const bad=new Set(),seen=new Set(),m=this.m;
+    this.sh.forEach(s=>{let shutIn=!!s.shut||s.lock>m;const f=c=>{if(!c||c.t<0||c.t===this.jk)return;seen.add(c.t);if(shutIn||c.thr>m)bad.add(c.t)},ice=l=>l.some(c=>c&&c.thr>m);
+      s.front.forEach(f);shutIn=shutIn||ice(s.front);for(let k=s.li+1;k<s.layers.length;k++){s.layers[k].forEach(f);shutIn=shutIn||ice(s.layers[k])}});
+    if(this.drops)this.coming().forEach(x=>seen.add(x.t));
+    for(const t of seen)if(!bad.has(t)&&!this.reserved(t))return true;return false}
+  /* furgonas: atvažiavus laikui (arba pakvietus) prekės sudedamos į laisvas vietas, bet bent viena vieta lieka laisva */
+  deliver(ev,now,force){const q=this.pend,got=[];
+    while(this.tk<this.drops.length&&(force||this.moves>=this.drops[this.tk].at)){q.push(...this.drops[this.tk++].it);if(force){ev.called=1;force=false}}
+    if(!q.length)return 0;
+    if(q.length>1){const on={};this.sh.forEach(s=>{s.front.forEach(c=>{if(c)on[c.t]=(on[c.t]||0)+1});for(let k=s.li+1;k<s.layers.length;k++)s.layers[k].forEach(c=>{if(c)on[c.t]=(on[c.t]||0)+1})});q.sort((a,b)=>(on[b.t]||0)-(on[a.t]||0))}   // jei vietos mažai – pirmiau tos, kurių labiausiai laukia
+    for(const it of q.slice()){if(this.freeCells()<2)break;let i=it.s,k=it.k;
+      if(this.canDrop(i,it.t)){if(this.sh[i].front[k]!==null)k=this.sh[i].front.findIndex(x=>!x)}
+      else{i=-1;let bf=0;this.sh.forEach((s,j)=>{if(!this.canDrop(j,it.t))return;const f=s.front.filter(x=>!x).length;if(f>bf){bf=f;i=j}});if(i<0)continue;k=this.sh[i].front.findIndex(x=>!x)}
+      this.sh[i].front[k]={t:it.t,thr:0,hid:false};q.splice(q.indexOf(it),1);got.push([i,k])}
+    if(got.length){if(this.hp&&this.hp.ai!=null)this.hp=null;(ev.drop=ev.drop||[]).push(...got);this.resolve(ev,now)}return got.length}
+  /* po kiekvieno ėjimo: atvežam prekes ir pasirūpinam, kad dėl katino, žaliuzių ar furgono žaidimas niekada neužstrigtų */
+  settle(ev,now){
+    if(this.drops)this.deliver(ev,now);
+    if(this.won())return ev;
+    const jump=()=>{if(!this.catsUp())return;const n=this.cats[0].path.length;for(let k=0;k<n&&!this.hasMove();k++){this.cats.forEach(c=>c.off++);ev.catRun=1}};
+    if(!this.hasMove())jump();
+    if(this.sh.some(s=>s.shut)&&(!this.canClear()||!this.hasMove())){this.sh.forEach((s,i)=>{if(s.shut){delete s.shut;(ev.shut=ev.shut||[]).push(i)}});ev.shutAll=1}
+    if(this.drops)while(!this.hasMove()&&this.tk<this.drops.length&&this.freeCells()>1)this.deliver(ev,now,true);
+    return ev}
+  /* pakviesti furgoną anksčiau (bakstelėjus) */
+  callTruck(now){if(!this.drops||!(this.tk<this.drops.length||this.pend.length)||this.freeCells()<2)return null;
+    this.hp=null;this.hist.push(this.snap());if(this.hist.length>40)this.hist.shift();const ev={matched:[],adv:[],thaw:[],unlock:[]};this.deliver(ev,now,true);this.settle(ev,now);return ev}
+  /* būsena sprendėjui: užsakymų eilė, džokeris ir dar neatvežtos prekės – kaip prekės, kurių kol kas nesurinksi */
+  solverState(){let opt=null;const res=new Set();
+    if(this.orders){const ai=this.activeIdx(),goal=new Set();this.orders.forEach((o,k)=>o.ts.forEach(t=>{if(this.ct.includes(t))return;if(k===ai)goal.add(t);else if(k>ai)res.add(t)}));opt={res,goal}}
+    if(this.s2){if(this.jk!=null)res.add(this.jk);if(this.drops)this.coming().forEach(x=>res.add(x.t));opt={...(opt||{}),res,g:this}}
+    const st=toS(this.sh,this.m,opt);if(this.cats){if(this.catsUp()){st.cats=this.cats;st.mv=this.moves;st.rx=this.N-this.spoiled-this.cleared-st.r}}return {st,opt}}
+  /* planas iš žinomo sprendimo: net žaidėjui nukrypus, likę sprendimo ėjimai dažniausiai tebetinka – ieškom, nuo kurios vietos jie veda iki pergalės */
+  clone(){const g=Object.create(Game.prototype);Object.assign(g,this,{dry:1,hist:[],cats:this.cats&&this.cats.map(c=>({...c})),drops:this.drops&&this.drops.map(d=>({at:d.at,it:d.it.slice()}))});g.restore(this.snap());return g}
+  solRun(i,max=1e9){const g=this.clone(),path=[],S=this.sol;let t=0;
+    for(let j=i;j<S.length&&!g.won();j++){const o=S[j],ia=g.sh[o.a].front.findIndex(c=>c&&c.t===o.t&&g.movable(c));if(ia<0||!g.move(o.a,ia,o.b,o.ib,t+=9000))continue;path.push({a:o.a,b:o.b,rt:o.t});if(path.length>=max)break}
+    return g.won()&&(!g.moveMode||g.movesLeft()>=0)?path:null}
+  solPlan(){let best=null;for(let i=0;i<this.sol.length;i++){const p=this.solRun(i,best?best.length:1e9);if(p&&(!best||p.length<best.length))best=p}return best}
+  /* ar vienu ėjimu galima panaudoti džokerį */
+  jokerHint(){if(this.jk==null)return null;
+    for(let b=0;b<this.sh.length;b++){const B=this.sh[b];if(B.cap!==3||!this.unlocked(b))continue;const f=B.front.filter(Boolean);if(f.length!==2)continue;
+      for(let a=0;a<this.sh.length;a++){if(a===b||!this.unlocked(a))continue;const A=this.sh[a].front;
+        for(let ia=0;ia<A.length;ia++){const c=A[ia];if(!this.movable(c)||!this.fits(b,c.t))continue;const q=[...f,c],t=this.triT(q);if(t>=0&&!this.reserved(t)&&q.some(x=>x.t===this.jk))return {a,ia,b}}}}
+    return null}
   hint(){const j=this.junkAt();if(j)return {junk:j,a:j[0],ia:j[1],b:-1};
-    const hp=this.hp;if(hp&&hp.i<hp.path.length&&hp.ai===this.activeIdx()){const p=hp.path[hp.i],A=this.sh[p.a];
-      const ia=this.unlocked(p.a)&&this.canDrop(p.b)&&p.a!==p.b?A.front.findIndex(c=>c&&c.t===p.rt&&this.movable(c)):-1;if(ia>=0)return {a:p.a,ia,b:p.b}}
-    this.hp=null;let opt=null;if(this.orders){const ai=this.activeIdx(),res=new Set(),goal=new Set();this.orders.forEach((o,k)=>o.ts.forEach(t=>{if(this.ct.includes(t))return;if(k===ai)goal.add(t);else if(k>ai)res.add(t)}));opt={res,goal}}
-    const st=toS(this.sh,this.m,opt),mvs=sMoves(st);if(!mvs.length)return null;
+    const hp=this.hp;if(hp&&hp.i<hp.path.length&&(hp.ai==null||hp.ai===this.activeIdx())){const p=hp.path[hp.i],A=this.sh[p.a];
+      const ia=this.unlocked(p.a)&&this.canDrop(p.b,p.rt)&&p.a!==p.b?A.front.findIndex(c=>c&&c.t===p.rt&&this.movable(c)):-1;if(ia>=0)return {a:p.a,ia,b:p.b}}
+    this.hp=null;const {st,opt}=this.solverState(),mvs=sMoves(st),truck=this.drops&&st.r<=0&&(this.tk<this.drops.length||this.pend.length)?{truck:1}:null;   // lentynose nebėra pilnų trejetų – metas kviesti furgoną
+    if(this.s2)return this.hint2(st,opt,mvs,truck);
+    if(!mvs.length)return null;
     const back=t=>opt&&opt.back.has(t)?opt.back.get(t):t;
     const lm=this.lastMv;let mv=mvs.find(m=>!(lm&&m.a===lm.b&&m.b===lm.a&&back(m.t)===lm.t))||mvs[0];   // nesiūlom tiesiog grąžinti ką tik padaryto ėjimo
-    if(mv.sc<1000||(opt&&!opt.goal.has(mv.t))){const sol=solveB(st,HINT.n,HINT.k,HINT.ms);if(sol&&sol.length){mv=sol[0];this.hp={ai:this.activeIdx(),i:0,path:sol.map(m=>({a:m.a,b:m.b,rt:back(m.t)}))}}}
+    if(mv.sc<1000||(opt&&!opt.goal.has(mv.t))){const sol=solveB(st,HINT.n,HINT.k,HINT.ms);if(sol&&sol.length){mv=sol[0];this.hp={ai:this.activeIdx(),i:0,path:sol.map(m=>({a:m.a,b:m.b,rt:back(m.t)}))}}
+      else mv=mvs.find(m=>!(lm&&m.a===lm.b&&m.b===lm.a&&back(m.t)===lm.t)&&sMoves(sApply(st,m)).length)||mv}   // kelio nerado – bent jau ne į aklavietę
     const A=this.sh[mv.a],tt=back(mv.t);
     const ia=A.front.findIndex(c=>c&&c.t===tt&&c.thr<=this.m);return {a:mv.a,ia,b:mv.b}}
+  /* antro sezono užuomina: trumpas sprendėjo kelias, bet tik jei po jo lieka žinomas kelias iki pergalės (kitaip – žinomas sprendimas) */
+  hint2(st,opt,mvs,truck){const pth=m=>({a:m.a,b:m.b,rt:opt.back.has(m.t)?opt.back.get(m.t):m.t}),at=(g,p)=>g.sh[p.a].front.findIndex(c=>c&&c.t===p.rt&&g.movable(c)),one=p=>({a:p.a,ia:at(this,p),b:p.b}),use=(path,ai)=>{this.hp={ai,i:0,path};return one(path[0])};
+    const plan=this.solPlan(),keep=ps=>{if(!plan)return true;const g=this.clone();for(const p of ps){const ia=at(g,p);if(ia<0||!g.move(p.a,ia,p.b,null,9e9))return false;if(g.won())return true}return !!g.solPlan()};
+    if(mvs.length&&mvs[0].sc>=1000&&(!opt.goal||opt.goal.has(mvs[0].t))){const p=pth(mvs[0]);return keep([p])?one(p):use(plan,null)}
+    const j=this.jokerHint();if(j&&keep([{a:j.a,b:j.b,rt:this.sh[j.a].front[j.ia].t}]))return j;
+    if(truck||!mvs.length)return plan?use(plan,null):truck;
+    const sol=solveB(st,HINT.n,HINT.k,HINT.ms);if(sol&&sol.length&&!sol.partial){const ps=sol.map(pth);if(keep(ps))return use(ps,this.activeIdx())}
+    if(plan)return use(plan,null);
+    if(sol&&sol.length)return use(sol.map(pth),this.activeIdx());
+    const lm=this.lastMv,ok=m=>{const p=pth(m);return !(lm&&p.a===lm.b&&p.b===lm.a&&p.rt===lm.t)};return one(pth(mvs.find(m=>ok(m)&&sMoves(sApply(st,m)).length)||mvs.find(ok)||mvs[0]))}
   addShelf(){this.hp=null;this.sh.push({cap:3,lock:0,li:0,layers:[[null,null,null]],front:[null,null,null],bonus:1})}
   shuffleFront(r){this.hp=null;const pos=[],cells=[];this.sh.forEach((s,i)=>{if(!this.unlocked(i))return;s.front.forEach((c,k)=>{if(this.movable(c)){pos.push([i,k]);cells.push(c)}})});
-    for(let t=0;t<20;t++){shuffle(cells,r);pos.forEach(([i,k],j)=>this.sh[i].front[k]=cells[j]);
-      if(!this.sh.some(s=>s.cap===3&&isTriF(s.front))||t===19)break}}
+    const dp=pos.filter(([i])=>this.sh[i].dept),ps=dp.length?[...dp,...pos.filter(([i])=>!this.sh[i].dept)]:pos;   // skyriai – pirmi, kad jiems užtektų savų prekių
+    for(let t=0;t<20;t++){shuffle(cells,r);const q=cells.slice();ps.forEach(([i,k])=>{let j=0;if(this.sh[i].dept){j=q.findIndex(c=>c.t!==this.jk&&this.fits(i,c.t));if(j<0)j=Math.max(0,q.findIndex(c=>c.t===this.jk))}this.sh[i].front[k]=q.splice(j,1)[0]});
+      if(!this.sh.some(s=>s.cap===3&&this.triT(s.front)>=0)||t===19)break}}
   magnet(now){ // išvalo 3 tos rūšies prekes, kurių priekyje matosi daugiausia (užsakymų lygiuose – pirmiausia užsakytas)
     const cnt={};this.sh.forEach((s,i)=>s.front.forEach(c=>{if(c&&c.t>=0)cnt[c.t]=(cnt[c.t]||0)+1}));
     const tot={};this.sh.forEach(s=>{s.front.forEach(c=>{if(c&&c.t>=0)tot[c.t]=(tot[c.t]||0)+1});for(let k=s.li+1;k<s.layers.length;k++)s.layers[k].forEach(c=>{if(c&&c.t>=0)tot[c.t]=(tot[c.t]||0)+1})});
@@ -690,8 +989,10 @@ class Game{
     this.sh.forEach(s=>s.front.forEach(c=>{if(c&&c.hid){c.hid=false;c.rev=1}}));
     this.sh.forEach((s,i)=>{if(s.lock>m0&&s.lock<=this.m)ev.unlock.push(i);s.front.forEach((c,k)=>{if(c&&c.thr>m0&&c.thr<=this.m)ev.thaw.push([i,k])})});
     for(let i=0;i<this.sh.length;i++){const s=this.sh[i];while(s.front.every(x=>!x)&&s.li+1<s.layers.length){s.li++;s.front=s.layers[s.li].slice();ev.adv.push(i)}}
+    if(this.s2){this.resolve(ev,now);this.settle(ev,now)}
     return ev}
-  stars(){if(this.moveMode)return 1+(this.moves<=this.okMoves?1:0)+(this.moves<=this.parMoves?1:0)+(this.chalOk()?1:0);
+  stars(){if(this.prize){const n=this.cleared/3;return 1+(n>=PRIZE[0])+(n>=PRIZE[1])+(n>=PRIZE[2])}
+    if(this.moveMode)return 1+(this.moves<=this.okMoves?1:0)+(this.moves<=this.parMoves?1:0)+(this.chalOk()?1:0);
     return 1+(this.el<=this.parTime*1000?1:0)+(this.moves<=this.parMoves?1:0)+(this.chalOk()?1:0)}
   chalOk(){const c=this.chal;if(!c)return false;if(c.type==='combo')return this.maxCombo>=c.n;if(c.type==='first')return this.firstType===c.t;if(c.type==='noboost')return this.used===0&&this.status==='win';return false}
 }
@@ -699,11 +1000,11 @@ class Game{
 </script>
 <script>
 /* ===================== VALDYMAS ===================== */
-const VERSION='1.7.0';   // ⚠️ keičiant žaidimą – padidinti čia ir version.json
+const VERSION='1.8.0';   // ⚠️ keičiant žaidimą – padidinti čia ir version.json
 const $=id=>document.getElementById(id);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){if(!this.off)try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){if(!this.off)try{localStorage.removeItem(k)}catch(e){}}};
 let unlocked=store.get('prekes.unlocked',1),level=Math.min(unlocked,MAXL),best=store.get('prekes.stars',{});
-let game=null,gen=0,curWorld=null,busy=false,sel=null,hintMv=null;const ANIM={adv:new Set(),drop:null,thaw:new Set(),unl:new Set(),rev:new Set(),spoil:new Set(),intro:false,n:0,needR:false};
+let game=null,gen=0,curWorld=null,busy=false,sel=null,hintMv=null;const ANIM={adv:new Set(),drop:null,thaw:new Set(),unl:new Set(),rev:new Set(),spoil:new Set(),shut:new Set(),intro:false,n:0,needR:false};
 const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const W=()=>worldOf(level),EM=t=>game.items[t];
 function toast(t,s){const el=$('toast');el.innerHTML=t+(s?`<small>${s}</small>`:'');el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600)}
@@ -725,28 +1026,31 @@ function newGame(L,showWorld,mode){
   gen++;level=L;if(!mode)store.set('prekes.level',level);$('menu').classList.remove('show');closeCard();handHide();
   game=new Game(level);game.daily=mode==='daily';game.event=mode==='event'?level-EVENT0:0;game.special=game.daily||!!game.event;LAY.ph=0;LAY.pe2=0;sel=null;hintMv=null;busy=false;ANIM.fly=null;$('fx').innerHTML='';
   $('combo').classList.remove('on');$('banner').classList.remove('show');
-  if(!game.special){game.sbonus=streakBonus();if(game.moveMode){game.sbonus=Math.round(game.sbonus/10);game.extraMv+=game.sbonus}else game.extraT+=game.sbonus}   // užsakymų lygiuose serija duoda ėjimų
-  const w=worldOf(level);document.body.className=game.event?'w4':'w'+(cyc(level)%4);
+  if(!game.special){game.sbonus=game.prize?0:Math.round(streakBonus()/(game.puz?20:game.sprint?4:1));if(game.moveMode){if(!game.puz)game.sbonus=Math.round(game.sbonus/10);game.extraMv+=game.sbonus}else game.extraT+=game.sbonus}   // užsakymų lygiuose serija duoda ėjimų
+  const w=worldOf(level);document.body.className='w'+wIdx(w);
   $('lvlLabel').textContent=game.daily?'📅 Dienos':game.event?'🎄 Durelės '+game.event:'Lygis '+level+KICON[kindOf(level)];
-  $('worldLabel').textContent=game.event?'Advento kalendorius':w.emoji+' Etapas '+(cyc(level)+1)+' · '+qOf(level)+'/'+STAGE;ORDSEEN.clear();
+  $('worldLabel').textContent=game.event?'Advento kalendorius':isS2(level)?w.emoji+' '+w.name+' · '+(s2Of(level).pos+1)+'/10':w.emoji+' Etapas '+(cyc(level)+1)+' · '+qOf(level)+'/'+STAGE;ORDSEEN.clear();
   if(curWorld!==w){curWorld=w;setBg(w)}musicFor(w);ANIM.intro=true;
-  buildStrip();renderOrders();layoutBoard();render();renderHUD();renderBar();
+  buildStrip();renderOrders();renderBar();layoutBoard();nightInit();render();renderHUD();renderBar();
   $('hint').classList.toggle('new',hintItems().some(h=>!['chal','basic','layers'].includes(h[0])));
   if(!HOME.on)startLevelFx(showWorld);
 }
 function freshHints(){const seen=store.get('prekes.seenHints',{});return hintItems().filter(h=>h[0]!=='chal'&&h[0]!=='basic'&&!seen[h[0]])}
 /* lygio pradžia: naujovės kortelė (jei yra), tada didelė antraštė ir – pirmuose lygiuose – rodanti ranka */
-function startLevelFx(showWorld){const g0=gen,fr=level>1&&!game.daily?freshHints():[];
+function startLevelFx(showWorld){if(S2_NEW()&&!(tmOn()&&TM2)){const g0=gen;setTimeout(()=>{if(g0===gen&&!HOME.on&&!$('menu').classList.contains('show'))showSeason2(()=>{if(g0===gen)startLevelFx(showWorld)})},250);return}
+  const g0=gen,fr=level>1&&!game.daily?freshHints():[];
   const go=()=>{if(gen!==g0||HOME.on||$('menu').classList.contains('show'))return;showBanner(showWorld);idleHint(level<=3?1500:null)};
   if(fr.length)setTimeout(()=>{if(gen!==g0||HOME.on||$('menu').classList.contains('show'))return;if(!game.moves&&!$('overlay').classList.contains('show'))showHints(fr,go);else go()},300);
   else go();
-  if(kindOf(level)!=='n'&&!game.daily)setTimeout(()=>sfx('boss'),450)}
+  const kd=kindOf(level);if(kd!=='n'&&!game.daily)setTimeout(()=>sfx(kd==='boss'||kd==='big'?'boss':kd==='prize'?'chest':'whoosh'),450)}
 function showBanner(showWorld){const g=game,kd=kindOf(level),w=W(),b=$('banner'),parts=[];
   if(g.daily)parts.push('Įveik ir gauk prizą 🪙');
   else if(g.event)parts.push(g.event===24?'🎁 Didžiosios Kalėdų durelės':'🎄 Advento kalendorius');
+  else if(g.s2){const I=s2Of(level);if(showWorld||I.pos===0)parts.push(`${w.emoji} ${w.name}`);if(I.pos===0&&!g.plain)parts.push(I.feat.map(m=>skOf(w,m).join(' ')).join(' + '))}
   else if(showWorld||(!g.event&&qOf(level)===1))parts.push(`${w.emoji} Etapas ${cyc(level)+1} · ${w.name}`);
-  if(!g.daily){if(kd==='boss')parts.push('🔥 Bosas – mažiau laiko');if(kd==='big')parts.push(g.event?'👑 Kalėdų bosas':'👑 Etapo bosas');}
-  const mq=MECH_ORDER.filter((m,i)=>MECH_Q[i]===qOf(level));if(mq.length&&level>STAGE&&!g.special)parts.push(mq.map(m=>w.sk[m].join(' ')).join(' · ')+' grįžta');
+  if(!g.daily){if(kd==='boss')parts.push('🔥 Bosas – mažiau laiko');if(kd==='big')parts.push(g.event?'👑 Kalėdų bosas':g.s2?'👑 Didysis bosas':'👑 Etapo bosas');}
+  if(g.sprint)parts.push(`⚡ Sprintas: ${fmt(g.timeLimit*1000)}`);if(g.puz)parts.push(`🧠 Galvosūkis: 👣 ${g.moveLimit} ${plural(g.moveLimit,'ėjimas','ėjimai','ėjimų')}`);if(g.prize)parts.push(`🎁 Prizinis: ${g.time} s, pralaimėti negalima`);if(g.night)parts.push('🔦 Įsimink, kol šviesu!');
+  const mq=g.s2?[]:MECH_ORDER.filter((m,i)=>MECH_Q[i]===qOf(level));if(mq.length&&level>STAGE&&!g.special)parts.push(mq.map(m=>w.sk[m].join(' ')).join(' · ')+' grįžta');
   if(g.orders)parts.push(`${w.sk.orders[0]} ${g.orders.length} ${plural(g.orders.length,'pirkėjas','pirkėjai','pirkėjų')} eilėje · 👣 ${g.moveLimit} ${plural(g.moveLimit,'ėjimas','ėjimai','ėjimų')}`);
   if(g.chal)parts.push('🎯 '+chalText(g.chal));
   if(g.sbonus)parts.push(`🔥 Serija ${STREAK}: +${g.sbonus} ${g.moveMode?plural(g.sbonus,'ėjimas','ėjimai','ėjimų'):'s'}`);
@@ -757,7 +1061,7 @@ const HAND={a:null,b:null,idle:null,on:false};
 function handHide(){const h=$('hand');if(HAND.a){HAND.a.cancel();HAND.a=null}if(HAND.b){HAND.b.cancel();HAND.b=null}h.style.display='none';clearTimeout(HAND.idle);
   if(HAND.on){HAND.on=false;hintMv=null;document.querySelectorAll('#board .hs,#board .ht').forEach(e=>e.classList.remove('hs','ht'))}}
 function handShow(){const g=game;if(!g||g.status!=='play'||busy||drag||HOME.on||$('overlay').classList.contains('show')||$('menu').classList.contains('show'))return;
-  const h=g.hint();if(!h||h.junk||g.sh[h.a].mv||g.sh[h.b].mv)return;
+  const h=g.hint();if(!h||h.junk||h.truck||g.sh[h.a].mv||g.sh[h.b].mv)return;
   const se=shelfEl(h.a),te=shelfEl(h.b),src=se&&se.querySelector(`.it[data-k="${h.ia}"]`);if(!src||!te)return;
   const r0=src.getBoundingClientRect(),r1=te.querySelector('.row').getBoundingClientRect(),el=$('hand');
   el.innerHTML=`<span style="position:absolute;left:-14px;top:-44px;font-size:${Math.round(r0.width*.8)}px;text-shadow:0 0 2px #fff">${src.textContent}</span>👆`;el.style.display='block';HAND.on=true;
@@ -797,7 +1101,7 @@ requestAnimationFrame(moveBands);
 function itemHTML(c,s,k){
   const g=game,w=W(),mv=g.unlocked(s)&&g.movable(c),jk=c.t<0;let cls='it',inner,extra='';
   if(jk){cls+=' junk';inner=`<span class="jx">${EM(c.jt)}</span>`;extra=`<sub>${w.sk.junk}</sub>`;if(ANIM.spoil.has(c.jt))cls+=' spl'}
-  else{inner=EM(c.t);
+  else{inner=EM(c.t);if(c.t===g.jk)cls+=' jok';
     if(c.hid){cls+=' hid';inner='?';extra=`<sub>${w.sk.hidden[0]}</sub>`}
     if(c.thr>g.m){cls+=' frz';extra+=`<em>${w.sk.frozen[0]}${c.thr-g.m}</em>`}
     const p=g.ps[c.t];if(p&&!p.sp){const sec=Math.ceil(p.left/1000);extra+=`<b class="pt${sec<=10?' low':''}" data-t="${c.t}">${w.sk.perish[0]}${sec}</b>`}
@@ -808,26 +1112,34 @@ function itemHTML(c,s,k){
   if(sel&&sel.s===s&&sel.k===k)cls+=' sel';if(hintMv&&hintMv.a===s&&hintMv.ia===k)cls+=' hs';
   return `<div class="${cls}"${sty} data-s="${s}" data-k="${k}" data-mv="${mv?1:0}"${jk?' data-junk="1"':''}>${inner}${extra}</div>`}
 function render(){
-  const g=game,dark=g.mech.dark;
+  const g=game,dark=g.mech.dark,cats=g.cats&&g.catsUp()?g.cats.map((c,q)=>({q,a:g.catPos(q),nx:g.catPos(q,1),n:g.catIn(q)})):[],btn=new Map();
+  g.sh.forEach(s=>{if(s.shut)btn.set(s.shut.by,s.shut.c%2)});
   const H={grid:'',conv:'',elev:''};
   g.sh.forEach((s,i)=>{let h='';const nx=s.layers[s.li+1],left=s.layers.length-1-s.li;
     let bk='';if(nx)for(let k=0;k<s.cap;k++){const c=nx[k];bk+=c?(c.t<0?`<i class="jb">${EM(c.jt)}</i>`:c.hid?`<i class="q">${W().sk.hidden[0]}</i>`:`<i>${EM(c.t)}</i>`):'<i></i>'}
     let row='';for(let k=0;k<s.cap;k++){const c=s.front[k];row+=`<div class="slot${c?' f':''}" data-k="${k}">${c?itemHTML(c,i,k):''}</div>`}
-    const lk=!g.unlocked(i)?`<div class="lockov"><span>${W().sk.lock[0]}</span><b>${s.lock-g.m}</b></div>`:ANIM.unl.has(i)?`<div class="lockov gone"><span>${W().sk.lock[0]}</span></div>`:'';
-    h+=`<div class="shelf${dark?' dark':''}${s.cap<3?' small':''}${s.bonus?' bonus':''}${hintMv&&hintMv.b===i?' ht':''}" data-s="${i}" style="--cap:${s.cap}"><div class="bk">${bk}</div><div class="row">${row}</div><div class="plank"></div>${left>0?`<b class="ly">+${left}</b>`:''}${lk}</div>`;H[s.mv||'grid']+=h});
+    let ov='';
+    if(s.dept)ov+=`<span class="sign">${DEPTS[s.dept].ic} ${DEPTS[s.dept].n}</span>`;
+    if(s.shut)ov+=`<div class="shut"><b class="btnr c${s.shut.c%2}">${BTN[s.shut.c%2]}</b></div>`;else if(ANIM.shut.has(i))ov+='<div class="shut gone"></div>';
+    if(btn.has(i))ov+=`<b class="btnr at c${btn.get(i)}">${BTN[btn.get(i)]}</b>`;
+    cats.forEach(c=>{const po=`po ${c.n} ėj.`;if(c.a===i)ov+=`<div class="cat q${c.q}" data-q="${c.q}"><span>${c.q?'🐈‍⬛':'🐈'}</span><b>${c.nx===i?'💤':'🐾'} ${po}</b></div>`;else if(c.nx===i)ov+=`<b class="paw">🐾${c.a<0?' '+po:''}</b>`});
+    const lk=s.lock>g.m?`<div class="lockov"><span>${W().sk.lock[0]}</span><b>${s.lock-g.m}</b></div>`:ANIM.unl.has(i)?`<div class="lockov gone"><span>${W().sk.lock[0]}</span></div>`:'';
+    h+=`<div class="shelf${dark?' dark':''}${s.dept?' dept':''}${s.cap<3?' small':''}${s.bonus?' bonus':''}${hintMv&&hintMv.b===i?' ht':''}" data-s="${i}" style="--cap:${s.cap}"><div class="bk">${bk}</div><div class="row">${row}</div><div class="plank"></div>${left>0?`<b class="ly">+${left}</b>`:''}${lk}${ov}</div>`;H[s.mv||'grid']+=h});
   ANIM.intro=false;ANIM.n=0;
   $('grid').innerHTML=H.grid?`<div class="cab" style="grid-template-columns:repeat(${LAY.cols},auto);gap:${LAY.gy}px ${LAY.gx}px">${H.grid}</div>`:'';
-  $('conv').innerHTML=H.conv;$('elev').innerHTML=H.elev;moveBands(performance.now());ANIM.adv.clear();ANIM.drop=null;ANIM.thaw.clear();ANIM.unl.clear();ANIM.spoil.clear();
+  $('conv').innerHTML=H.conv;$('elev').innerHTML=H.elev;moveBands(performance.now());ANIM.adv.clear();ANIM.drop=null;ANIM.thaw.clear();ANIM.unl.clear();ANIM.spoil.clear();ANIM.shut.clear();
 }
+const BTN=['★','◆'];   // žaliuzių ir jų mygtukų ženklai (skiriasi ir spalva, ir forma)
 function chalText(c){if(!c)return '';return {combo:`Padaryk kombo ×${c.n}`,first:`Pirmą išvalyk ${EM(c.t)}`,noboost:'Nenaudok pagalbų'}[c.type]}
 function buildStrip(){$('strip').innerHTML=`<div class="ch"><div id="chT"></div><div class="par" id="parT"></div></div><div class="pg" id="pg"><div class="pbar"><i id="pbarI"></i></div><span class="pstar" id="pstar">⭐</span></div><span id="coinp">🪙 <b id="coinv">${COINS}</b></span>`}
 function renderHUD(){const g=game;if(!g||!$('chT'))return;const rem=g.timeLimit*1000-g.el;
-  if(g.moveMode){const ml=g.movesLeft();$('tbox').innerHTML=`👣 <b id="time">${ml}</b>`;$('tbox').className=ml<=5?'warn':'';document.body.classList.toggle('hurry',g.status==='play'&&ml<=3)}
-  else{$('tbox').innerHTML=`⏱️ <b id="time">${fmt(rem)}</b>`;document.body.classList.toggle('hurry',g.started&&g.status==='play'&&rem<=10000&&g.freeze<=0);$('tbox').className=g.freeze>0?'frz':rem<=15000&&g.started?'warn':''}$('lico').textContent=g.orders?'🧾':'📦';$('left').textContent=g.orders?g.ordersLeft():g.remaining();
+  if(g.moveMode){const ml=g.movesLeft();$('tbox').innerHTML=`👣 <b id="time">${ml}</b>`;$('tbox').className=ml<=(g.puz?3:5)?'warn':'';document.body.classList.toggle('hurry',g.status==='play'&&ml<=3)}
+  else{$('tbox').innerHTML=`⏱️ <b id="time">${fmt(rem)}</b>`;document.body.classList.toggle('hurry',g.started&&g.status==='play'&&rem<=10000&&g.freeze<=0);$('tbox').className=g.freeze>0?'frz':rem<=(g.sprint?10000:15000)&&g.started?'warn':g.sprint?'sprint':g.prize?'prize':''}$('lico').textContent=g.prize?'🎁':g.orders?'🧾':'📦';$('left').textContent=g.prize?g.cleared/3:g.orders?g.ordersLeft():g.remaining();
   const ok=g.chalOk(),c=g.chal;let lost=false,pr='';
   if(c){if(c.type==='first'&&g.firstType!=null&&g.firstType!==c.t)lost=true;if(c.type==='noboost'&&g.used)lost=true;if(c.type==='combo')pr=g.maxCombo>=c.n?' ✓':` (${Math.min(g.maxCombo,c.n)}/${c.n})`;if(c.type==='first'&&g.firstType===c.t)pr=' ✓'}
   const tOk=g.el<=g.parTime*1000,mOk=g.moves<=g.parMoves,ce=$('chT');
-  ce.className=c?(lost?'bad':(ok||pr===' ✓')?'ok':''):'';ce.innerHTML=c?`🎯 ${chalText(c)}${pr}`:(g.daily?'📅 Dienos iššūkis':g.orders?'🧾 Įvykdyk užsakymus':'🛒 Išrikiuok visas prekes');
+  ce.className=c?(lost?'bad':(ok||pr===' ✓')?'ok':''):'';ce.innerHTML=c?`🎯 ${chalText(c)}${pr}`:(g.daily?'📅 Dienos iššūkis':g.prize?'🎁 Už kiekvieną trejetą – 3 🪙':g.orders?'🧾 Įvykdyk užsakymus':'🛒 Išrikiuok visas prekes');
+  if(g.prize){$('parT').innerHTML=PRIZE.map((n,i)=>`<span>${'★'.repeat(i+1)} ${n}</span>`).join(' · ')+' trejetų';$('pbarI').style.width=(g.progress()*100)+'%';$('coinv').textContent=COINS;return}
   $('parT').innerHTML=g.moveMode?`<span class="${g.moves<=g.okMoves?'':'bad'}">👣 ${g.moves} ėj.</span> · ★ ≤${g.okMoves} · ★★ ≤${g.parMoves}`:`<span class="${tOk?'':'bad'}">⏱️ ${fmt(Math.max(0,g.parTime*1000-g.el))}</span> · <span class="${mOk?'':'bad'}">👣 ${g.moves}/${g.parMoves}</span>`;
   $('pbarI').style.width=(g.progress()*100)+'%';$('coinv').textContent=COINS;
   const ic=W().sk.perish[0];document.querySelectorAll('#board .pt').forEach(e=>{const p=g.ps[e.dataset.t];if(p){const sc=Math.ceil(p.left/1000);e.textContent=ic+sc;e.classList.toggle('low',sc<=10)}})}
@@ -843,33 +1155,38 @@ function itemNear(x,y){const R=touchR();let best=null,bd=R*R;
     const r=e.getBoundingClientRect();if(!r.width)return;const dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom),d=dx*dx+dy*dy;if(d<bd){bd=d;best=e}});return best}
 function slotAt(i,x){const e=shelfEl(i);if(!e)return null;let bk=null,bd=1e9;e.querySelectorAll('.slot').forEach(s=>{const r=s.getBoundingClientRect(),d=Math.abs((r.left+r.right)/2-x);if(!s.children.length&&d<bd){bd=d;bk=+s.dataset.k}});return bk}
 function nope(i,k){const e=k!=null?shelfEl(i)&&shelfEl(i).querySelector(`.it[data-k="${k}"]`):shelfEl(i);if(e){e.classList.remove('nope');void e.offsetWidth;e.classList.add('nope')}sfx('locked');buzz([12,40,12])}
-function explainBlocked(i,k){const g=game,s=g.sh[i],c=k!=null?s.front[k]:null,w=W();
-  if(!g.unlocked(i))toast(w.sk.lock[0]+' '+w.sk.lock[1],`Atsirakins išvalius dar ${s.lock-g.m} trejet${s.lock-g.m===1?'ą':'us'}`);
+function explainBlocked(i,k,t){const g=game,s=g.sh[i],c=k!=null?s.front[k]:null,w=W(),q=g.cats&&g.catsUp()?g.cats.findIndex((x,j)=>g.catPos(j)===i):-1;
+  if(s.shut)toast('🪟 Žaliuzės nuleistos',`Pakils sudėjus trejetą lentynoje su mygtuku ${BTN[s.shut.c%2]}`);
+  else if(q>=0){const n=g.catIn(q);toast('🐈 Katinas ilsisi',`Nušoks po ${n} ${plural(n,'ėjimo','ėjimų','ėjimų')}`);sfx('meow')}
+  else if(t!=null&&!g.fits(i,t))toast(DEPTS[s.dept].ic+' '+DEPTS[s.dept].n,'Kitoms prekėms ieškok kitos lentynos');
+  else if(!g.unlocked(i))toast(w.sk.lock[0]+' '+w.sk.lock[1],`Atsirakins išvalius dar ${s.lock-g.m} trejet${s.lock-g.m===1?'ą':'us'}`);
   else if(c&&c.thr>g.m)toast(w.sk.frozen[0]+' '+w.sk.frozen[1],`Pajudinsi išvalius dar ${c.thr-g.m} trejet${c.thr-g.m===1?'ą':'us'}`)}
 // kai žaidžiama greitai: naujas paspaudimas iškart užbaigia ankstesnės prekės skrydį, kad nepradingtų
 function skipFly(){const f=ANIM.fly;if(!f)return false;ANIM.fly=null;f.anim.cancel();f.done();return !busy}
 // kur nukris tempiama prekė: pirmiausia ten, kur matoma pati prekė (virš piršto), paskui – po pirštu
 function dropTarget(d,x,y){const g=game,pts=d.lift?[[x,y-d.lift],[x,y]]:[[x,y]];let first=-1;
-  for(const [px,py] of pts){const b=nearestShelf(px,py);if(b<0||b===d.s)continue;if(first<0)first=b;if(g.unlocked(b)&&g.canDrop(b))return b}
+  for(const [px,py] of pts){const b=nearestShelf(px,py);if(b<0||b===d.s)continue;if(first<0)first=b;if(g.canDrop(b,d.t))return b}
   return first>=0?first:nearestShelf(x,y)}
 function markTgt(d){const b=d.moved?dropTarget(d,d.x,d.y):-1;if(b===d.tb)return;const o=d.tb>=0&&shelfEl(d.tb);if(o)o.classList.remove('tgt','tgtno');d.tb=b;
-  const e=b>=0&&b!==d.s&&shelfEl(b);if(e)e.classList.add(game.unlocked(b)&&game.canDrop(b)?'tgt':'tgtno')}
+  const e=b>=0&&b!==d.s&&shelfEl(b);if(e)e.classList.add(game.canDrop(b,d.t)?'tgt':'tgtno')}
 $('board').addEventListener('pointerdown',e=>{
   if(!game||game.status!=='play'||drag)return;auInit();handHide();
   if(busy&&!skipFly())return;if(game.status!=='play')return;
   const x=e.clientX,y=e.clientY,tg=document.elementFromPoint(x,y)||e.target,cl=q=>tg.closest?tg.closest(q):null;
-  let it=cl('.it');const she=cl('.shelf'),lk=cl('.lockov');
+  if(game.night&&!lit(x,y)){LIGHT.id=e.pointerId;lightAt(x,y,e.pointerType!=='mouse');sfx('pick');e.preventDefault();return}   // tamsoje pirmas palietimas tik pašviečia
+  let it=cl('.it');const she=cl('.shelf'),lk=cl('.lockov')||cl('.shut')||cl('.cat');
   if(lk&&she&&!lk.classList.contains('gone')&&!sel){const s=+she.dataset.s;nope(s);explainBlocked(s);return}   // užrakinta lentyna – parodom, kiek liko
   if(!it&&!(sel&&she))it=itemNear(x,y);
   if(it){const s=+it.dataset.s,k=+it.dataset.k;
     if(it.dataset.junk==='1'){sel=null;throwJunk(s,k);return}
     if(it.dataset.mv!=='1'){if(sel&&s!==sel.s)return tryMove(sel.s,sel.k,s,null);nope(s,k);explainBlocked(s,k);return}
-    drag={s,k,x0:x,y0:y,x,y,el:it,moved:false,id:e.pointerId,touch:e.pointerType!=='mouse',tb:-1};e.preventDefault();return}
+    drag={s,k,t:game.sh[s].front[k].t,x0:x,y0:y,x,y,el:it,moved:false,id:e.pointerId,touch:e.pointerType!=='mouse',tb:-1};e.preventDefault();return}
   if(sel){const b=she?+she.dataset.s:nearestShelf(x,y);
     if(b>=0){if(b===sel.s){sel=null;render();return}const sl=she&&cl('.slot');tryMove(sel.s,sel.k,b,sl&&!sl.children.length?+sl.dataset.k:null);return}
     sel=null;render()}
 });
-window.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;drag.x=e.clientX;drag.y=e.clientY;
+window.addEventListener('pointermove',e=>{if(game&&game.night&&(e.pointerId===LIGHT.id||e.pointerType==='mouse'||(drag&&e.pointerId===drag.id)))lightAt(e.clientX,e.clientY,e.pointerType!=='mouse');
+  if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;drag.x=e.clientX;drag.y=e.clientY;
   if(!drag.moved){if(dx*dx+dy*dy<(drag.touch?100:49))return;drag.moved=true;sel=null;const r=drag.el.getBoundingClientRect(),f=document.createElement('div');f.className='fly';
     f.style.width=r.width+'px';f.style.height=r.height+'px';f.style.fontSize=getComputedStyle(drag.el).fontSize;f.innerHTML=drag.el.innerHTML;
     if(drag.touch){drag.sc=Math.max(1.2,Math.min(1.7,56/r.width));drag.lift=Math.round(Math.max(30,r.height*drag.sc*.75));drag.ox=-r.width/2;drag.oy=-r.height/2-drag.lift}   // pirštu – prekė padidinta ir virš piršto, kad matytųsi
@@ -884,15 +1201,22 @@ function endDrag(e){if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=nul
     if(sel&&sel.s!==d.s){tryMove(sel.s,sel.k,d.s,null);return}
     sel={s:d.s,k:d.k};sfx('pick');buzz(8);render();idleHint();return}
   const b=dropTarget(d,e.clientX,e.clientY),fr=d.f.getBoundingClientRect();
-  if(b>=0&&b!==d.s&&game.canDrop(b)){d.f.remove();tryMove(d.s,d.k,b,slotAt(b,e.clientX),fr);return}
-  if(b>=0&&b!==d.s){nope(b);explainBlocked(b)}
+  if(b>=0&&b!==d.s&&game.canDrop(b,d.t)){d.f.remove();tryMove(d.s,d.k,b,slotAt(b,e.clientX),fr);return}
+  if(b>=0&&b!==d.s){nope(b);explainBlocked(b,null,d.t)}
   else if(Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<Math.max(36,LAY.sz*.9)){d.f.remove();d.el.classList.remove('lift');sel={s:d.s,k:d.k};sfx('pick');render();return}   // vos pajudintas pirštas – tai paspaudimas: prekė pasirinkta
   back()}
 window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',endDrag);
+for(const ev of ['pointerup','pointercancel'])window.addEventListener(ev,e=>{if(e.pointerId===LIGHT.id)LIGHT.id=null});
+/* --- dingo elektra: tamsa su prožektoriumi, kuris seka pirštą; sudėjus trejetą šviesa trumpam įsijungia --- */
+const LIGHT={x:0,y:0,R:96,id:null,t:null};
+function nightInit(){const e=$('night'),on=!!game.night;clearTimeout(LIGHT.t);LIGHT.t=LIGHT.id=null;e.className=on?'on lit':'';if(!on)return;LIGHT.R=Math.max(88,LAY.sz*1.8);e.style.setProperty('--lr',LIGHT.R+'px');const r=$('board').getBoundingClientRect();lightAt(r.left+r.width/2,r.top+r.height/2)}   // iki pirmo ėjimo – šviesu
+function lightAt(x,y,touch){const r=$('board').getBoundingClientRect(),e=$('night');LIGHT.x=x;LIGHT.y=y-(touch?30:0);e.style.setProperty('--lx',(LIGHT.x-r.left)+'px');e.style.setProperty('--ly',(LIGHT.y-r.top+4)+'px')}
+const lit=(x,y)=>$('night').classList.contains('lit')||Math.hypot(x-LIGHT.x,y-LIGHT.y)<LIGHT.R*.86;
+function lightsOn(ms){if(!game||!game.night)return;const e=$('night');e.classList.add('lit');clearTimeout(LIGHT.t);if(ms){const g0=gen;LIGHT.t=setTimeout(()=>{if(g0===gen&&game.status==='play'){e.classList.remove('lit');sfx('lamp')}},ms)}}
 function tryMove(a,ia,b,ib,fromRect){
   const g=game;sel=null;
   if(!g.unlocked(b)){nope(b);explainBlocked(b);render();return}
-  if(!g.canDrop(b)){nope(b);render();return}
+  if(!g.canDrop(b,g.sh[a].front[ia].t)){nope(b);explainBlocked(b,null,g.sh[a].front[ia].t);render();return}
   const src=shelfEl(a)&&shelfEl(a).querySelector(`.it[data-k="${ia}"]`);const r0=fromRect||(src&&src.getBoundingClientRect());const html=src?src.innerHTML:EM(g.sh[a].front[ia].t),fs=src?getComputedStyle(src).fontSize:'40px';
   const ev=g.move(a,ia,b,ib,performance.now());if(!ev){render();return}
   if(!g.started){g.started=true}
@@ -907,11 +1231,18 @@ function tryMove(a,ia,b,ib,fromRect){
 function afterMove(ev){
   const g=game;ev.adv.forEach(i=>ANIM.adv.add(i));ev.thaw.forEach(([i,k])=>ANIM.thaw.add(i+'_'+k));ev.unlock.forEach(i=>ANIM.unl.add(i));
   if(ev.b!=null&&!ev.matched.some(m=>m.s===ev.b))ANIM.drop=[ev.b,ev.ib];
-  const pops=ev.matched.map(m=>({t:m.t,rs:[0,1,2].map(k=>slotRect(m.s,k))}));
+  const pops=ev.matched.map(m=>({t:m.t,js:m.js,rs:[0,1,2].map(k=>slotRect(m.s,k))}));
+  (ev.shut||[]).forEach(i=>ANIM.shut.add(i));
+  const pulls=(ev.pull||[]).map(([i,k])=>slotRect(i,k)),trk=ev.drop&&$('trk')?$('trk').getBoundingClientRect():null,cat0=catRects();
   if(ev.took)pops.push({t:ev.t,rs:ev.took.map(([i,k])=>slotRect(i,k))});
-  render();renderHUD();renderBar();
+  if(g.drops)renderOrders();
+  render();renderHUD();renderBar();catJump(cat0);
+  if(ev.drop)dropFx(ev.drop,trk);
+  if(ev.shut)setTimeout(()=>{sfx('shutter');buzz([15,30,15]);if(ev.shutAll)toast('🪟 Žaliuzės pakilo','Kitaip šio lygio nebeužbaigtum')},180);
+  if(g.night){if(ev.matched.length)lightsOn(2200);else if(g.moves===1||$('night').classList.contains('lit')&&!LIGHT.t)lightsOn(900)}
+  const jn=ev.matched.reduce((a,m)=>a+(m.jk||0),0);if(jn){sfx('joker');if(!tmOn())achAdd('joker',jn);if(pulls[0]&&pops[0]&&pops[0].rs[1])pullFx(ev.matched.find(m=>m.jk).t,pulls[0],pops.find(p=>p.js).rs[1])}
   if(ev.b!=null&&!ev.matched.length){sfx('drop');buzz(10)}
-  pops.forEach((p,i)=>{const o=ordOf(p.t);if(o){o.pend=(o.pend||[]).concat(p.t)}setTimeout(()=>mergeFx(p.t,p.rs,o),i*90)});if(pops.some(p=>ordOf(p.t)))renderOrders();
+  pops.forEach((p,i)=>{const o=ordOf(p.t);if(o){o.pend=(o.pend||[]).concat(p.t)}setTimeout(()=>mergeFx(p.t,p.rs,o,p.js),i*90)});if(pops.some(p=>ordOf(p.t)))renderOrders();
   if(pops.length){sfx('match',g.combo);buzz(g.combo>=3?[30,40,40]:28);
     pops.forEach(p=>collect(EM(p.t)));
     if(!ev.took){showCombo(g.combo);
@@ -923,15 +1254,35 @@ function afterMove(ev){
   if(ev.unlock.length){setTimeout(()=>{sfx('unlock');buzz([20,30,20])},300)}
   if(g.orders&&ev.b!=null){const B=g.sh[ev.b];if(B&&B.cap===3&&isTriF(B.front)&&g.reserved(B.front[0].t))waitFx(ev.b,B.front[0].t)}
   idleHint();checkEnd();saveRun()}
+/* katino šuolis: iš senos lentynos į naują (arba ant grindų, kai visur triūsiama) */
+const catRects=()=>new Map([...document.querySelectorAll('#board .cat')].map(e=>[e.dataset.q,{s:+e.closest('.shelf').dataset.s,r:e.getBoundingClientRect(),h:e.firstChild.textContent,fs:getComputedStyle(e.firstChild).fontSize}]));
+function catJump(old){const now=catRects(),bd=$('board').getBoundingClientRect();let any=false;
+  document.querySelectorAll('#board .cat').forEach(e=>{const o=old.get(e.dataset.q),n=now.get(e.dataset.q);if(o&&o.s===n.s)return;any=true;const r0=o?o.r:{left:bd.left+bd.width/2-n.r.width/2,top:bd.bottom+20},dx=r0.left-n.r.left,dy=r0.top-n.r.top;
+    e.style.background='none';e.firstChild.animate([{transform:`translate(${dx}px,${dy}px) scaleX(-1)`},{transform:`translate(${dx*.45}px,${Math.min(dy,0)-70}px) scaleX(-1) rotate(8deg)`,offset:.45},{transform:'translate(0,0) scaleX(-1) scaleY(.8)',offset:.85},{transform:'scaleX(-1)'}],{duration:520,easing:'ease-in-out'}).onfinish=()=>{e.style.background=''}});
+  old.forEach((o,q)=>{if(now.has(q))return;any=true;const f=fxEl('fly',o.h);f.style.fontSize=o.fs;f.style.width=o.r.width+'px';f.style.height=o.r.height+'px';
+    f.animate([{transform:`translate(${o.r.left}px,${o.r.top}px)`,opacity:1},{transform:`translate(${o.r.left+30}px,${o.r.top-40}px)`,opacity:1,offset:.3},{transform:`translate(${o.r.left+90}px,${bd.bottom+30}px) scale(.8)`,opacity:.4}],{duration:650,easing:'ease-in'}).onfinish=()=>f.remove()});
+  if(any)setTimeout(()=>sfx('paw'),330)}
+/* furgono prekės nusileidžia į savo vietas */
+function dropFx(cells,trk){sfx('horn');buzz([12,30,12]);cells.forEach(([i,k],j)=>{const sl=slotRect(i,k),e=shelfEl(i)&&shelfEl(i).querySelector(`.it[data-k="${k}"]`);if(!e||!sl)return;const x0=trk?trk.left+trk.width/2-sl.width/2:sl.left,y0=trk?trk.top:sl.top-120;
+  e.animate([{transform:`translate(${x0-sl.left}px,${y0-sl.top}px) scale(.5)`,opacity:0},{transform:`translate(${(x0-sl.left)*.4}px,${(y0-sl.top)*.6}px) scale(1.15)`,opacity:1,offset:.4},{transform:'translate(0,0) scale(1.1,.85)',offset:.85},{transform:'none'}],{duration:620,delay:j*110,fill:'backwards',easing:'ease-in-out'})})}
+/* džokeris: trečioji prekė atskrenda prie trejeto */
+function pullFx(t,a,b){const f=fxEl('pop',EM(t));f.style.width=a.width+'px';f.style.height=a.height+'px';f.style.fontSize=a.width*.8+'px';
+  f.animate([{transform:`translate(${a.left}px,${a.top}px)`},{transform:`translate(${a.left}px,${a.top-22}px) scale(1.25)`,offset:.3},{transform:`translate(${b.left}px,${b.top}px) scale(.5)`,opacity:.3}],{duration:430,easing:'ease-in'}).onfinish=()=>f.remove()}
+/* furgono kortelė viršuje: ką ir po kiek ėjimų atveš; bakstelėjus – atvažiuoja iškart */
+function renderTruck(){const g=game,e=$('orders'),nx=g.nextDrop(),wait=g.pend.length>0,its=wait?g.pend:nx?nx.it:[],n=g.nextIn(),more=g.drops.filter((d,k)=>k>=g.tk&&d.it.length).length-(wait?0:1);e.className='on';
+  e.innerHTML=its.length?`<button class="trk${n===1&&!wait?' soon':''}" id="trk"><b>🚚</b><span>${wait?'Laukia vietos':`Atvyks po ${n} ėj.`}<small>${wait?'Atlaisvink lentynų':'Bakstelėk – atveš dabar'}</small></span><span class="its">${its.map(x=>`<i>${EM(x.t)}</i>`).join('')}</span>${more>0?`<em>+${more}</em>`:''}</button>`
+    :`<div class="trk done" id="trk"><b>🚚</b><span>Viskas atvežta<small>Naujų prekių nebebus</small></span></div>`;
+  if(its.length)$('trk').onclick=truckGo}
+function truckGo(){const g=game;if(busy||drag||g.status!=='play')return;handHide();const ev=g.callTruck(performance.now());if(!ev){toast('🚚 Nėra kur dėti','Atlaisvink bent dvi vietas');sfx('locked');return}sel=null;hintMv=null;if(!g.started)g.started=true;afterMove(ev)}
 function waitFx(i,t){const g=game,el=shelfEl(i);if(!el)return;const o=g.orders.find(o=>o.ts.includes(t)),w=W(),r=el.getBoundingClientRect();
   const e=fxEl('rvb',`${w.sk.who[o.who%w.sk.who.length]} Palauksiu eilės!`);const x=r.left+r.width/2,y=r.top+6;
   e.animate([{transform:`translate(${x}px,${y}px) translate(-50%,-50%) scale(.5)`,opacity:0},{transform:`translate(${x}px,${y-10}px) translate(-50%,-50%) scale(1.05)`,opacity:1,offset:.15},{transform:`translate(${x}px,${y-14}px) translate(-50%,-50%) scale(1)`,opacity:1,offset:.8},{transform:`translate(${x}px,${y-24}px) translate(-50%,-50%) scale(.95)`,opacity:0}],{duration:1700,easing:'ease-out'}).onfinish=()=>e.remove();
   sfx('ping');buzz(15)}
 function fxEl(cls,html){const e=document.createElement('div');e.className=cls;if(html!=null)e.innerHTML=html;$('fx').appendChild(e);return e}
 /* trejetas: prekės pašoka, susilieja į vieną, blyksteli, o žvaigždutė nuskrenda į progreso juostą */
-function mergeFx(t,rs,ord){const ok=rs.filter(Boolean);if(!ok.length&&ord){ordLand(ord,t);return}if(!ok.length)return;const cols=['#fde047','#f472b6','#60a5fa','#4ade80','#fb923c','#c084fc'];
+function mergeFx(t,rs,ord,js){const em=new Map(rs.map((r,k)=>[r,js&&js.includes(k)?JOKER:EM(t)])),ok=rs.filter(Boolean);if(!ok.length&&ord){ordLand(ord,t);return}if(!ok.length)return;const cols=['#fde047','#f472b6','#60a5fa','#4ade80','#fb923c','#c084fc'];
   const cx=ok.reduce((a,r)=>a+r.left+r.width/2,0)/ok.length,cy=ok.reduce((a,r)=>a+r.top+r.height/2,0)/ok.length-14,R=ok[0].width;
-  ok.forEach(r=>{const p=fxEl('pop',EM(t));p.style.width=r.width+'px';p.style.height=r.height+'px';p.style.fontSize=r.width*.8+'px';
+  ok.forEach(r=>{const p=fxEl('pop',em.get(r));p.style.width=r.width+'px';p.style.height=r.height+'px';p.style.fontSize=r.width*.8+'px';
     const x0=r.left,y0=r.top,x1=cx-r.width/2,y1=cy-r.height/2;
     p.animate([{transform:`translate(${x0}px,${y0}px)`},{transform:`translate(${x0}px,${y0-18}px) scale(1.15)`,offset:.3},{transform:`translate(${x1}px,${y1}px) scale(1.1)`,offset:.72},{transform:`translate(${x1}px,${y1}px) scale(1.7)`,opacity:0}],{duration:470,easing:'ease-in'}).onfinish=()=>p.remove()});
   setTimeout(()=>{const S=R*2.4,fl=fxEl('flash');fl.style.width=fl.style.height=S+'px';
@@ -963,7 +1314,7 @@ const modeOf=g=>g.daily?'daily':g.event?'event':undefined;
 const plural=(n,a,b,c)=>{const m10=n%10,m100=n%100;return m10===1&&m100!==11?a:(m10>=2&&m10<=9&&(m100<10||m100>20))?b:c};
 const ordOf=t=>game&&game.orders?game.orders.find(o=>o.ts.includes(t)):null;
 const ordDone=o=>o.ts.every(t=>game.ct.includes(t)&&!(o.pend&&o.pend.includes(t)));
-function renderOrders(){const g=game,e=$('orders');if(!g||!g.orders){e.className='';e.innerHTML='';return}
+function renderOrders(){const g=game,e=$('orders');if(g&&g.drops)return renderTruck();if(!g||!g.orders){e.className='';e.innerHTML='';return}
   const who=W().sk.who,open=g.orders.filter(o=>!ordDone(o)||o.anim);e.className='on';
   const card=o=>{const i=g.orders.indexOf(o),nw=!ORDSEEN.has(i);const act=!o.anim&&o===open.find(x=>!x.anim);return `<div class="ord${nw?' new':''}${o.anim?' done':''}${act?' act':' wait'}" data-o="${i}"><span class="who">${who[o.who%who.length]}</span><span class="its">${o.ts.map(t=>`<i class="${g.ct.includes(t)&&!(o.pend&&o.pend.includes(t))?'ok':''}" data-t="${t}">${EM(t)}</i>`).join('')}</span>${o.anim?'<b class="bub">Ačiū!</b>':''}</div>`};
   // rodom tiek pirkėjų, kiek telpa į ekrano plotį (iki 3)
@@ -987,8 +1338,9 @@ function onSpoil(ts){const g=game,w=W();ts.forEach(t=>ANIM.spoil.add(t));if(drag
   sfx('spoil');buzz([60,40,60]);newChip(ts.map(t=>EM(t)).join(''),`${w.sk.junk} ${w.sk.spoil} Bakstelėk, kad išmestum`);
   if(!g.hasMove()&&g.status==='play'){g.status='lose';g.why='stuck';const g0=gen;setTimeout(()=>{if(g0===gen)loseCard()},500)}}
 /* --- prekių kolekcija --- */
-const CATL=k=>k==='kaledos'?XMAS.items:GOODS[k];
-const CATS=[['vaisiai','🍎','Vaisiai ir daržovės'],['kepiniai','🧁','Kepiniai ir saldumynai'],['patiekalai','🍔','Patiekalai'],['gerimai','🥤','Gėrimai'],['namams','🧴','Namų prekės'],['zaislai','🧸','Žaislai'],['drabuziai','👕','Drabužiai'],['kaledos','🎄','Kalėdos (tik renginyje)']];
+const CATL=k=>k==='kaledos'?XMAS.items:GOODS[k]||GOODS2[k];
+const CATS=[['vaisiai','🍎','Vaisiai ir daržovės'],['kepiniai','🧁','Kepiniai ir saldumynai'],['patiekalai','🍔','Patiekalai'],['gerimai','🥤','Gėrimai'],['namams','🧴','Namų prekės'],['zaislai','🧸','Žaislai'],['drabuziai','👕','Drabužiai'],['turgus','🧺','Turgaus gėrybės (2 sezonas)'],['pajuris','🏖️','Pajūrio prekės (2 sezonas)'],['kosmosas','🚀','Kosmoso prekės (2 sezonas)'],['kaledos','🎄','Kalėdos (tik renginyje)']];
+const ALB_ALL=ALL_GOODS.length+NEW_GOODS.length+XMAS.items.length;
 let chipN=0;
 function collect(emo){if(tmOn()||ALBUM[emo])return;ALBUM[emo]=1;store.set('prekes.album',ALBUM);
   const d=chipN++*950;setTimeout(()=>{chipN=Math.max(0,chipN-1);newChip(emo,'Nauja prekė kolekcijoje!');sfx('ping')},450+d);
@@ -998,12 +1350,12 @@ function collect(emo){if(tmOn()||ALBUM[emo])return;ALBUM[emo]=1;store.set('preke
 function newChip(b,t){const e=document.createElement('div');e.className='chip';e.innerHTML=`<b>${b}</b>${t}`;document.body.appendChild(e);
   e.animate([{transform:'translate(-50%,-30px) scale(.6)',opacity:0},{transform:'translate(-50%,0) scale(1.06)',opacity:1,offset:.12},{transform:'translate(-50%,0) scale(1)',opacity:1,offset:.85},{transform:'translate(-50%,-20px)',opacity:0}],{duration:1900,easing:'ease-out'}).onfinish=()=>e.remove()}
 function checkEnd(){const g=game;if(g.status!=='play')return;
-  if(g.won()){g.status='win';whenQuiet(gen,winGame);return}
+  if(g.won()){g.status='win';lightsOn();whenQuiet(gen,winGame);return}
   if(g.moveMode&&g.movesLeft()<=0){g.status='lose';g.why='moves';const g0=gen;setTimeout(()=>{if(g0===gen)loseCard()},600);return}
-  if(!g.hasMove()){g.status='lose';g.why='stuck';const g0=gen;setTimeout(()=>{if(g0===gen)loseCard()},500)}}
+  if(!g.hasMove()){if(g.prize){g.status='win';whenQuiet(gen,winGame);return}g.status='lose';g.why='stuck';lightsOn();const g0=gen;setTimeout(()=>{if(g0===gen)loseCard()},500)}}
 function whenQuiet(g0,fn){const t=()=>{if(g0!==gen)return;if($('fx').children.length)return setTimeout(t,150);fn()};setTimeout(t,350)}
 /* --- gyvas fonas, prekių judesiai, konfeti --- */
-function setBg(w){const k=w===XMAS?4:WORLDS.indexOf(w),r=rng(k*77+1);let h='';
+function setBg(w){const k=wIdx(w),r=rng(k*77+1);let h='';
   if(w===XMAS||snowSeason())for(let i=0;i<34;i++)h+=`<span class="sn" style="left:${r()*100}%;font-size:${8+r()*14}px;animation-duration:${7+r()*9}s;animation-delay:${-r()*16}s;opacity:${.45+r()*.5}">❄</span>`;
   for(let i=0;i<10;i++)h+=`<span class="fl" style="left:${r()*94}%;font-size:${24+r()*26}px;animation-duration:${16+r()*18}s;animation-delay:${-r()*30}s">${w.items[Math.floor(r()*w.items.length)]}</span>`;
   for(let i=0;i<14;i++)h+=`<span class="tw" style="left:${r()*100}%;top:${r()*100}%;animation-delay:${-r()*3.2}s;animation-duration:${2.4+r()*2.4}s"></span>`;
@@ -1022,13 +1374,13 @@ setInterval(()=>{const n=performance.now(),dt=Math.min(500,n-lastT);lastT=n;cons
   if(g.freeze>0){g.freeze-=dt;if(g.freeze<=0){g.freeze=0;renderHUD()}}else{g.el+=dt;const sp=g.tickPerish(dt);if(sp.length)onSpoil(sp)}
   if(g.moveMode)return;   // užsakymų lygiuose – ėjimai, ne laikas
   const rem=g.timeLimit*1000-g.el,s=Math.ceil(rem/1000);if(s<=10&&s>0&&s!==tickS){tickS=s;sfx('tick')}
-  if(rem<=0){g.el=g.timeLimit*1000;g.status='lose';g.why='time';renderHUD();loseCard()}},100);
+  if(rem<=0){g.el=g.timeLimit*1000;if(g.prize){g.status='win';if(drag&&drag.f)drag.f.remove();drag=null;renderHUD();whenQuiet(gen,winGame);return}g.status='lose';g.why='time';renderHUD();lightsOn();loseCard()}},100);
 let saveN=0;setInterval(()=>{if(game&&game.status==='play')renderHUD();if(++saveN%12===0)saveRun()},250);
 /* ===================== MONETOS IR PAGALBOS ===================== */
 var COINS=store.get('prekes.coins',null);if(COINS==null){COINS=60;store.set('prekes.coins',COINS)}
 function tmOn(){try{return !!testMode}catch(e){return false}}
 function addCoins(n){if(n>0&&tmOn())return 0;COINS=Math.max(0,COINS+n);store.set('prekes.coins',COINS);return n}
-function levelReward(L,st,prev){const kd=kindOf(L),bon=kd==='big'?25:kd==='boss'?10:0;return prev>0?2+st+Math.max(0,st-prev)*5:10+st*3+bon}
+function levelReward(L,st,prev){const kd=kindOf(L),bon=kd==='big'?25:kd==='boss'?10:kd==='sprint'||kd==='puzzle'?5:0;return prev>0?2+st+Math.max(0,st-prev)*5:10+st*3+bon}
 const BOOST=[
   {id:'undo',ic:'↩️',name:'Atšaukti',short:'Atšaukti',cost:5,txt:'Grąžina paskutinį ėjimą.'},
   {id:'hint',ic:'🎯',name:'Patarimas',short:'Patarimas',cost:10,txt:'Parodo, kurią prekę kur perkelti.'},
@@ -1036,7 +1388,7 @@ const BOOST=[
   {id:'freeze',ic:'⏸️',name:'Sustabdyti laiką',short:'Laikas',cost:15,txt:'Laikas 20 s nebėga.'},
   {id:'magnet',ic:'🧲',name:'Magnetas',short:'Magnetas',cost:30,txt:'Ištraukia 3 vienodas prekes – tos rūšies, kurios matosi daugiausia.'},
   {id:'shelf',ic:'➕',name:'Nauja lentyna',short:'Lentyna',cost:35,txt:'Prideda tuščią lentyną (iki 2 per lygį).'}];
-function boostOk(id){const g=game;if(!g||g.status!=='play'||busy)return false;
+function boostOk(id){const g=game;if(!g||g.status!=='play'||busy||g.prize)return false;   // priziniame lygyje pagalbų nereikia
   if(id==='undo')return g.hist.length>0;if(id==='shelf')return g.sh.filter(s=>s.bonus).length<2;if(id==='freeze')return g.freeze<=0&&!g.moveMode;return true}
 const boostCan=b=>boostOk(b.id)&&(testMode||(INV[b.id]||0)>0||COINS>=b.cost);
 function boostBadge(b){const own=INV[b.id]||0;return own?`<small class="own">×${own}</small>`:`<small>${testMode?'0':b.cost+'🪙'}</small>`}
@@ -1045,10 +1397,10 @@ function renderBar(){$('bar').innerHTML=BOOST.map(b=>`<button class="bst" data-b
 function useBoost(id){const g=game,B=BOOST.find(x=>x.id===id);if(!boostOk(id))return;const own=INV[id]||0;
   if(!testMode&&!own&&COINS<B.cost){toast('🪙 Neužtenka monetų',`Reikia ${B.cost} 🪙`);return}
   sel=null;handHide();let ev=null;
-  if(id==='hint'){const h=g.hint();if(!h){toast('🤔 Patarimo nėra','Pabandyk sumaišyti arba atšaukti ėjimą');return}hintMv=h;render();if(h.junk)toast('🗑️ Išmesk sugedusią prekę','Bakstelėk ją – atsilaisvins vieta')}
-  else if(id==='undo'){g.restore(g.hist.pop());g.status='play';render()}
-  else if(id==='shuffle'){g.hist.push(g.snap());g.shuffleFront(rng(Date.now()&0xffff));const e2=g.resolve({matched:[],adv:[],thaw:[],unlock:[]},performance.now());busy=true;
-    document.querySelectorAll('#board .it').forEach(e=>e.classList.add('wig'));setTimeout(()=>{busy=false;if(e2.matched.length)afterMove(e2);else{render();renderBar();checkEnd()}},300)}
+  if(id==='hint'){const h=g.hint();if(!h){toast('🤔 Patarimo nėra','Pabandyk sumaišyti arba atšaukti ėjimą');return}if(h.truck){toast('🚚 Pasikviesk furgoną','Bakstelėk jį viršuje – čia pilnų trejetų nebeliko')}else{hintMv=h;render()}lightsOn(3200);if(h.junk)toast('🗑️ Išmesk sugedusią prekę','Bakstelėk ją – atsilaisvins vieta')}
+  else if(id==='undo'){g.restore(g.hist.pop());g.status='play';render();if(g.drops)renderOrders()}
+  else if(id==='shuffle'){g.hist.push(g.snap());g.shuffleFront(rng(Date.now()&0xffff));const e2=g.resolve({matched:[],adv:[],thaw:[],unlock:[]},performance.now());if(g.s2)g.settle(e2,performance.now());busy=true;
+    document.querySelectorAll('#board .it').forEach(e=>e.classList.add('wig'));setTimeout(()=>{busy=false;if(e2.matched.length||e2.drop||e2.shut)afterMove(e2);else{render();renderBar();checkEnd()}},300)}
   else if(id==='freeze'){g.freeze=20000;toast('⏸️ Laikas sustojo','20 s')}
   else if(id==='magnet'){ev=g.magnet(performance.now());if(!ev){toast('🧲 Nėra ką traukti','');return}}
   else if(id==='shelf'){g.addShelf();layoutBoard();render();toast('➕ Nauja lentyna','')}
@@ -1062,6 +1414,15 @@ function showBoost(){showCard(`<div class="ribbon blue">Pagalbos</div><p>Turi �
 function hintItems(){const g=game,w=W(),o=[],on=new Set(g.mech.on);
   if(level<=3)o.push(['basic','👆','Kaip žaisti','Tempk prekę į kitą lentyną arba paspausk prekę, o tada – lentyną. Kai vienoje lentynoje atsiduria 3 vienodos prekės, jos dingsta. Išvalyk visas prekes, kol nesibaigė laikas. Laikas pradeda bėgti po pirmo ėjimo.']);
   if(g.sh.some(s=>s.layers.length>1))o.push(['layers','📚','Sluoksniai','Už priekinių prekių blankiai matosi kitas sluoksnis. Kai lentynos priekis ištuštėja, jis atslenka į priekį. Skaičius +N kampe – kiek sluoksnių dar liko.']);
+  if(g.sprint)o.push(['sprint','⚡','Sprintas','Prekių mažai, bet ir laiko vos apie minutę. Jis pradeda eiti tik po pirmo ėjimo, tad pirma ramiai apsižvalgyk.']);
+  if(g.puz)o.push(['puzzle','🧠','Galvosūkis','Laikas neribotas, bet ėjimų turi tik tiek, kiek rodo 👣. Prekių nedaug, todėl apgalvok kiekvieną ėjimą.']);
+  if(g.prize)o.push(['prize','🎁','Prizinis lygis',`Pralaimėti čia negalima! Per ${g.time} s sudėk kuo daugiau trejetų: už kiekvieną gausi 3 🪙, o sudėjus visus – dar 20 🪙.`]);
+  if(g.sh.some(s=>s.dept))o.push(['dept','🏷️','Skyriai','Lentyna su lentele priima tik savo skyriaus prekes, pavyzdžiui, tik gėrimus. Paimti iš jos gali bet kada, bet kitoms prekėms teks rasti kitą vietą.']);
+  if(g.cats)o.push(['cat','🐈','Katinas','Kol katinas guli ant lentynos, iš jos nieko nepaimsi ir nieko nepadėsi. Skaičius rodo, po kiek ėjimų jis nušoks, o pėdutės 🐾 – kur. Lygio gale katinas nueina miegoti.']);
+  if(g.sh.some(s=>s.shut))o.push(['shut','🪟','Žaliuzės','Žaliuzės uždengia lentyną. Jos pakils, kai lentynoje su tokiu pat mygtuku (★ arba ◆) sudėsi bet kokį trejetą.']);
+  if(g.night)o.push(['night','🔦','Dingo elektra','Įsimink, kur kas guli: po pirmo ėjimo šviesa užges. Tada bakstelėk tamsią vietą, kad pašviestum, arba vesk pirštu per lentynas. Sudėjus trejetą šviesa trumpam įsijungia.']);
+  if(g.drops)o.push(['truck','🚚','Pristatymas','Dalis prekių dar kelyje. Viršuje matai, ką furgonas atveš ir po kiek ėjimų, todėl palik laisvos vietos. Jei laukti nenori, bakstelėk furgoną.']);
+  if(g.jk!=null)o.push(['gold',JOKER,'Džokeris','Džokeris tinka prie bet kurių dviejų vienodų prekių. Padėk jį šalia poros ir trejetas išsivalys, o trečia tokia prekė dings, kad ir kur būtų. Nepanaudotas džokeris gale virsta 10 🪙.']);
   if(g.sh.some(s=>s.lock))o.push(['lock',w.sk.lock[0],w.sk.lock[1],'Atsirakins tik tada, kai išvalysi tiek trejetų, kiek rodo geltonas skaičius ('+g.sh.filter(s=>s.lock).map(s=>s.lock).join(' ir ')+'). Kol užrakinta – iš jos imti ir į ją dėti negalima.']);
   if(g.sh.some(s=>s.mv==='conv'))o.push(['conv',w.sk.conv[0],w.sk.conv[1],'Apačioje lentynos važiuoja juosta ir dalį laiko būna už ekrano. Pagauk reikiamą lentyną, kol ji matosi – tempk prekę tiesiai ant jos.']);
   if(g.sh.some(s=>s.mv==='elev'))o.push(['elev',w.sk.elev[0],w.sk.elev[1],'Dešinėje lentynos nuolat kyla aukštyn ir dingsta viršuje, o apačioje pasirodo vėl. Planuok, kada kuri bus pasiekiama.']);
@@ -1086,25 +1447,39 @@ function winGame(){const g=game,g0=gen;handHide();$('combo').classList.remove('o
   if(g.daily)return dailyWin(g0);
   if(g.event)return advWin(g0);
   const TM=tmOn();if(!TM){unlocked=Math.max(unlocked,level+1);store.set('prekes.unlocked',unlocked)}
-  const st=g.stars(),cOk=g.chalOk(),prevSt=best[level]||0,tip=g.moveMode&&!TM?Math.min(15,Math.max(0,g.movesLeft())):0,coin=addCoins(levelReward(level,st,prevSt)+tip);if(!TM){best[level]=Math.max(prevSt,st);store.set('prekes.stars',best)}
+  const st=g.stars(),cOk=g.chalOk(),prevSt=best[level]||0,tip=g.orders&&!TM?Math.min(15,Math.max(0,g.movesLeft())):0,jkb=!TM&&!prevSt&&!g.prize?g.jokersLeft()*10:0,tn=g.cleared/3,coin=addCoins(g.prize?(prevSt?Math.round(tn/2):tn*3+(g.won()?20:0)):levelReward(level,st,prevSt)+tip+jkb);if(!TM){best[level]=Math.max(prevSt,st);store.set('prekes.stars',best)}
   if(!TM){STREAK++;store.set('prekes.streak',STREAK);achSet('wstreak',STREAK)}
   const newLv=!TM&&!prevSt;if(newLv){CHEST=Math.min(5,CHEST+1);store.set('prekes.chest',CHEST)}
-  if(!g.used)achAdd('nohelp',1);if(!g.moveMode&&g.el<=g.parTime*500)achSet('fast',1);achCheck();
+  if(newLv&&g.s2){achAdd('s2',1);if(g.cats)achAdd('cat',1);if(g.night)achAdd('night',1);if(g.sprint)achAdd('sprint',1);if(g.puz)achAdd('puzzle',1)}if(g.prize)achSet('prize',tn);
+  if(!g.used&&!g.prize)achAdd('nohelp',1);if(!g.moveMode&&!g.prize&&g.el<=g.parTime*500)achSet('fast',1);achCheck();
   sfx('win');buzz([40,60,40,60,120]);confetti();for(let i=0;i<st;i++)setTimeout(()=>{sfx('star',i);buzz(15)},420+i*260);
-  const full=newLv&&CHEST>=5,praise=['','Įveikta!','Gerai!','Puiku!','Tobula!'][st];
+  const full=newLv&&CHEST>=5,praise=g.prize?'🎁 Prizas!':['','Įveikta!','Gerai!','Puiku!','Tobula!'][st],fin=level===S2&&newLv;
   showCard(`<div class="ribbon gold">${praise}</div>
     <div class="bigstars">${[0,1,2,3].map(i=>`<i class="${i<st?'on':''}" style="animation-delay:${.3+i*.26}s">★</i>`).join('')}</div>
-    <div class="sbrk"><span class="on">★ Lygis ${level} įveiktas</span>${g.moveMode?`<span class="${g.moves<=g.okMoves?'on':''}">★ Taupiai: ≤ ${g.okMoves} ėj.</span><span class="${g.moves<=g.parMoves?'on':''}">★ Labai taupiai: ≤ ${g.parMoves} ėj.</span>`:`<span class="${g.el<=g.parTime*1000?'on':''}">★ ⏱️ ${fmt(g.el)} (≤ ${fmt(g.parTime*1000)})</span><span class="${g.moves<=g.parMoves?'on':''}">★ 👣 ${g.moves} ėj. (≤ ${g.parMoves})</span>`}<span class="${cOk?'on':''}">★ ${g.chal?chalText(g.chal):'Užduoties nėra'}</span></div>
-    ${level>=MAXL?'<p>🏆 Įveikei visus '+MAXL+' lygių!</p>':qOf(level)===STAGE?'<p>🎉 Etapas įveiktas! Toliau – naujos prekės, sunkumas prasideda iš naujo</p>':''}
-    ${TM?'<p class="coin">🧪 Testo režimas – apdovanojimai neįskaitomi</p>':`<div class="rew"><span>🪙 +<b id="wc">0</b></span>${tip?`<span class="st">💁 Arbatpinigiai +${tip}</span>`:''}${STREAK>1?`<span class="st">🔥 Serija ${STREAK}</span>`:''}</div>`}
+    ${g.prize?`<p>Sudėjai <b>${tn}</b> ${plural(tn,'trejetą','trejetus','trejetų')} iš ${g.K}.${g.won()?' Visi!':''}</p>`:`<div class="sbrk"><span class="on">★ Lygis ${level} įveiktas</span>${g.moveMode?`<span class="${g.moves<=g.okMoves?'on':''}">★ Taupiai: ≤ ${g.okMoves} ėj.</span><span class="${g.moves<=g.parMoves?'on':''}">★ Labai taupiai: ≤ ${g.parMoves} ėj.</span>`:`<span class="${g.el<=g.parTime*1000?'on':''}">★ ⏱️ ${fmt(g.el)} (≤ ${fmt(g.parTime*1000)})</span><span class="${g.moves<=g.parMoves?'on':''}">★ 👣 ${g.moves} ėj. (≤ ${g.parMoves})</span>`}<span class="${cOk?'on':''}">★ ${g.chal?chalText(g.chal):'Užduoties nėra'}</span></div>`}
+    ${level===S2?'<p>🏆 <b>Pirmas sezonas įveiktas – visi 1000 lygių!</b></p>':level>=MAXL?'<p>🏆 Įveikei visus '+MAXL+' lygių!</p>':!g.s2&&qOf(level)===STAGE?'<p>🎉 Etapas įveiktas! Toliau – naujos prekės, sunkumas prasideda iš naujo</p>':''}
+    ${TM?'<p class="coin">🧪 Testo režimas – apdovanojimai neįskaitomi</p>':`<div class="rew"><span>🪙 +<b id="wc">0</b></span>${tip?`<span class="st">💁 Arbatpinigiai +${tip}</span>`:''}${jkb?`<span class="st">${JOKER} +${jkb}</span>`:''}${STREAK>1?`<span class="st">🔥 Serija ${STREAK}</span>`:''}</div>`}
     ${newLv?`<div class="chest${full?' full':''}"><b>🎁</b><div class="cb"><i id="chb" style="width:${(CHEST-1)/5*100}%"></i></div><span>${CHEST}/5</span></div>`:''}
-    ${full?'<button class="cont big pulse" id="och">🎁 Atidaryti skrynią!</button>':`<button class="primary big pulse" id="nx">${playable(level+1)?'Kitas lygis ▶':'🗺️ Į žemėlapį'}</button>`}
+    ${full?'<button class="cont big pulse" id="och">🎁 Atidaryti skrynią!</button>':`<button class="primary big pulse" id="nx">${!playable(level+1)?'🗺️ Į žemėlapį':level===S2?'Antras sezonas ▶':'Kitas lygis ▶'}</button>`}
     <div class="pm2"><button id="rp">↻ Kartoti</button><button id="mn">🗺️ Žemėlapis</button></div>`);
   const nx=()=>playable(level+1)?newGame(level+1):openMenu();
   if($('nx'))$('nx').onclick=nx;if($('och'))$('och').onclick=()=>openChest(nx);
   $('rp').onclick=()=>newGame(level);$('mn').onclick=()=>openMenu();
   setTimeout(()=>{const b=$('chb');if(b&&gen===g0)b.style.width=Math.min(100,CHEST/5*100)+'%'},1100);
+  if(fin)setTimeout(()=>{confetti();sfx('chest')},1700);
   if(!TM)countUp('wc',coin,950)}
+/* antro sezono pristatymas: vieną kartą, pradėjus 1001 lygį (ir tiems, kas visus 1000 įveikė anksčiau) */
+const S2_NEW=()=>isS2(level)&&!game.special&&!store.get('prekes.s2',0);
+function showSeason2(next){const TM=tmOn(),gift={undo:2,hint:2,magnet:1};
+  showCard(`<div class="ribbon gold">Antras sezonas!</div><p>${best[S2]?'Pirmas sezonas įveiktas – visi 1000 lygių! ':''}Toliau laukia šeši nauji iššūkiai:</p>
+    <div class="s2g">${NEW2.map(m=>`<span><b>${SK2[m][0]}</b>${SK2[m][1]}</span>`).join('')}</div>
+    <p>Kas penktas lygis bus kitoks: ⚡ sprintas, 🧠 galvosūkis ar 🎁 prizinis. Temos keisis kas 10 lygių.</p>
+    ${TM?'':`<div class="loot"><span><b>🪙</b>+100</span>${Object.keys(gift).map(id=>{const b=BOOST.find(x=>x.id===id);return `<span><b>${b.ic}</b>${b.short} ×${gift[id]}</span>`}).join('')}</div>`}
+    <button class="cont big pulse" id="hok">Pirmyn ▶</button>`);
+  sfx('chest');confetti();
+  if(!TM){store.set('prekes.s2',1);addCoins(100);for(const id in gift)INV[id]=(INV[id]||0)+gift[id];store.set('prekes.inv',INV);renderBar();renderHUD()}else TM2=1;
+  $('hok').onclick=()=>{closeCard();next()}}
+let TM2=0;   // testo režime pristatymas rodomas vieną kartą per paleidimą
 function openChest(next){CHEST=0;store.set('prekes.chest',0);
   const coins=30+Math.floor(Math.random()*4)*10,ids=['undo','hint','shuffle','freeze','magnet','shelf'],got={};
   for(let i=0,k=2+(Math.random()<.4?1:0);i<k;i++){const id=ids[Math.floor(Math.random()*ids.length)];got[id]=(got[id]||0)+1}
@@ -1183,6 +1558,12 @@ const SFX={
   ping(){tone({f:1568,d:.18,v:.07,type:'sine',rev:.4});tone({f:2349,d:.12,v:.03,type:'sine'})},
   whoosh(){noise({d:.4,v:.08,type:'bandpass',f:500,f2:2600,q:.8,a:.12})},
   chest(){const t=AU.c.currentTime;[523,659,784,1046,1318,1568].forEach((f,i)=>tone({t:t+i*.07,f,d:.45,type:'triangle',v:.15,rev:.5}));noise({t,d:.6,v:.08,type:'highpass',f:5000,a:.02})},
+  meow(){const t=AU.c.currentTime;tone({t,f:520,f2:880,d:.16,type:'sawtooth',v:.05,lp:1900,a:.03});tone({t:t+.13,f:880,f2:470,d:.34,type:'sawtooth',v:.055,lp:1700,a:.02,vib:9})},
+  paw(){tone({f:210,f2:120,d:.1,v:.12,type:'sine'});noise({d:.05,v:.04,type:'lowpass',f:700});if(Math.random()<.35)setTimeout(()=>sfx('meow'),120)},
+  shutter(){const t=AU.c.currentTime;for(let i=0;i<9;i++)noise({t:t+i*.045,d:.035,v:.075,type:'bandpass',f:1500+i*190,q:2.2});tone({t:t+.42,f:330,f2:520,d:.12,type:'triangle',v:.09})},
+  horn(){const t=AU.c.currentTime;[0,.16].forEach(d=>{tone({t:t+d,f:392,d:.11,type:'square',v:.045,lp:1500});tone({t:t+d,f:494,d:.11,type:'square',v:.04,lp:1500})})},
+  lamp(){tone({f:180,f2:90,d:.1,type:'square',v:.06,lp:700});noise({d:.03,v:.08,f:3000,q:2})},
+  joker(){const t=AU.c.currentTime;[659,880,1109,1319,1760].forEach((f,i)=>tone({t:t+i*.045,f,d:.35,type:'triangle',v:.1,rev:.6}))},
   boss(){const t=AU.c.currentTime;[0,.16,.32].forEach((d,i)=>tone({t:t+d,f:[196,196,262][i],d:i<2?.12:.5,type:'sawtooth',v:.1,lp:1200,rev:.3}))},
 };
 function sfx(n,...a){if(AU.c&&AU.on.s)try{SFX[n](...a)}catch(e){}}
@@ -1196,6 +1577,9 @@ const SONGS={
     // „Jingle Bells“ (J. L. Pierpont, 1857 – vieša nuosavybė): [nata, trukmė aštuntinėmis]
     mel:[[76,2],[76,2],[76,4],[76,2],[76,2],[76,4],[76,2],[79,2],[72,3],[74,1],[76,8],[77,2],[77,2],[77,3],[77,1],[77,2],[76,2],[76,2],[76,1],[76,1],[76,2],[74,2],[74,2],[76,2],[74,4],[79,4],
          [76,2],[76,2],[76,4],[76,2],[76,2],[76,4],[76,2],[79,2],[72,3],[74,1],[76,8],[77,2],[77,2],[77,3],[77,1],[77,2],[76,2],[76,2],[76,1],[76,1],[79,2],[79,2],[77,2],[74,2],[72,8]]},
+  'Turgus':{bpm:112,root:62,scale:[0,2,4,5,7,9,10],chords:[[0,4,7],[5,9,12],[-2,2,5],[0,4,7]],lead:'pluck',drums:'pop'},
+  'Pajūris':{bpm:88,root:67,scale:[0,2,4,7,9],chords:[[0,4,7,9],[-3,0,4],[-7,-3,0],[-5,-1,2]],lead:'bell',drums:'shaker'},
+  'Kosmosas':{bpm:100,root:57,scale:[0,2,3,5,7,8,10],chords:[[0,3,7,10],[-4,0,3],[-9,-5,-2],[-2,2,5]],lead:'flute',drums:'pop'},
   'Žaislai':{bpm:116,root:62,scale:[0,2,4,5,7,9,11],chords:[[0,4,7],[5,9,12],[7,11,14],[0,4,7]],lead:'square',drums:'pop'},
 };
 function sDeg(S,d){const L=S.scale.length,o=Math.floor(d/L);return S.root+12+o*12+S.scale[((d%L)+L)%L]}
@@ -1347,13 +1731,15 @@ function afterFinished(){const g=game;
 /* ===================== LYGIŲ ŽEMĖLAPIS ===================== */
 let testMode=store.get('prekes.test',0);
 function playable(L){if(L<1||L>MAXL)return false;if(testMode)return true;return L<=unlocked}
-function openMenu(){handHide();renderMap();$('menu').classList.add('show');closeCard();
-  const m=$('menu').querySelector('.map'),c=$('menu').querySelector('.nd.cur')||$('menu').querySelector(`.nd[data-l="${level}"]`);if(m&&c)m.scrollTop=parseFloat(c.style.top)-m.clientHeight*.55}
+let MAPSE=1,MAPLO=0;   // rodomas sezonas ir nuo kurio lygio rodomas antras sezonas
+/* žemėlapį atsukam ties dabartiniu lygiu */
+function mapScroll(){const q=s=>$('menu').querySelector(s),m=q('.map'),c=q('.nd.cur')||q(`.nd[data-l="${level}"]`)||[...$('menu').querySelectorAll('.nd')].find(b=>+b.dataset.l===(MAPSE===2?S2+1:S2));if(m&&c)m.scrollTop=parseFloat(c.style.top)-m.clientHeight*.55}
+function openMenu(){handHide();MAPSE=isS2(level)||unlocked>S2&&!testMode?2:1;MAPLO=0;renderMap();$('menu').classList.add('show');closeCard();mapScroll()}
 function pickLevel(L){if(!playable(L))return;sfx('click');
   if(game&&game.status==='play'&&game.moves>0){showCard(L===level?`<h2>Pradėti iš naujo?</h2><p>Ar tikrai nori pradėti ${L} lygį iš naujo?</p><button class="primary" id="cy">Taip, iš naujo</button><button id="cn">Ne, tęsti</button>`:`<h2>Pakeisti lygį?</h2><p>Dabartinio ${level} lygio progresas bus prarastas${STREAK>0&&!game.daily?`, o serija 🔥${STREAK} – nutrūks`:''}.</p><button class="primary" id="cy">Žaisti ${L} lygį</button><button id="cn">Ne, tęsti</button>`);
     $('cy').onclick=()=>{DAILY.on=false;newGame(L)};$('cn').onclick=closeCard}else{DAILY.on=false;newGame(L)}}
-function renderMap(){
-  const front=Math.min(unlocked,MAXL),maxL=testMode?Math.min(MAXL,Math.max(front,level)+75):Math.min(MAXL,Math.max(front,level)+20);
+function renderMap(){if(MAPSE===2)return renderMap2();
+  const front=Math.min(unlocked,MAXL),lv1=isS2(level)?1:level,maxL=Math.min(S2,Math.max(front,lv1)+(testMode?75:20));
   const ROW=96,GAP=64,TOP=150,BOT=240,Wd=Math.min(480,innerWidth),amp=Wd*.27,cm=cyc(maxL);
   const y=L=>TOP+(maxL-L)*ROW+(cm-cyc(L))*GAP,x=L=>Wd/2+Math.sin(L*.78)*amp,H=y(1)+BOT,P=L=>[x(Math.max(1,Math.min(maxL,L))),y(Math.max(1,Math.min(maxL,L)))];
   let h='',all=0;for(const k in best)all+=best[k]||0;
@@ -1363,19 +1749,40 @@ function renderMap(){
       d+=` C${f(p1[0]+(p2[0]-p0[0])/6)},${f(p1[1]+(p2[1]-p0[1])/6-top)} ${f(p2[0]-(p3[0]-p1[0])/6)},${f(p2[1]-(p3[1]-p1[1])/6-top)} ${f(p2[0])},${f(p2[1]-top)}`}
     let deco='';const r=rng(c*131+7);for(let L=a;L<=b;L+=2){const side=Math.sin(L*.78)>0?-1:1;deco+=`<span class="deco" style="left:${Wd/2+side*amp*1.15-15+(r()-.5)*26}px;top:${y(L)-top-16+(r()-.5)*30}px">${w.items[Math.floor(r()*w.items.length)]}</span>`}
     h+=`<div class="stg s${c%4}" style="top:${top}px;height:${bot-top}px"><svg><path d="${d}" stroke="rgba(0,0,0,.22)" stroke-width="28" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#fff7e0" stroke-width="20" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#f59e0b" stroke-width="4" stroke-dasharray="1 13" fill="none" stroke-linecap="round"/></svg>${deco}</div>`;
-    h+=`<div class="stgT" style="top:${y(a)+(ROW+GAP)/2}px">${w.emoji} Etapas ${c+1}<small>${w.name} · lygiai ${a}–${c*STAGE+STAGE}</small></div>`}
+    h+=`<div class="stgT" style="top:${y(a)+(ROW+GAP)/2}px">${w.emoji} Etapas ${c+1}<small>${w.name} · lygiai ${a}–${Math.min(S2,c*STAGE+STAGE)}</small></div>`}
   for(let L=1;L<=maxL;L++){const kd=kindOf(L),pl=playable(L),st=best[L]||0,mq=MECH_ORDER.filter((m,i)=>MECH_Q[i]===qOf(L)),w=worldOf(L);
     h+=`<button class="nd${kd!=='n'?' '+kd:''}${pl?'':' lock'}${L===front?' cur':''}" data-l="${L}" style="left:${x(L)}px;top:${y(L)}px">${L}${kd==='boss'?'<span class="ks">🔥</span>':kd==='big'?'<span class="ks">👑</span>':''}${mq.length?`<span class="mk">${w.sk[mq[0]][0]}</span>`:''}${st?`<span class="st">${'★'.repeat(st)}<u>${'★'.repeat(4-st)}</u></span>`:''}</button>`}
-  h+=`<div class="pin" style="left:${x(front)}px;top:${y(front)}px">🛒</div>`;
-  if(maxL<MAXL)h+=`<div class="fog" style="height:${TOP+ROW}px">☁️ Toliau – dar ${MAXL-maxL} lygių</div>`;
-  $('menu').innerHTML=`<div class="mtop"><b>🗺️ Žemėlapis</b><div class="sp"><span>⭐ ${all}</span><span>🪙 ${COINS}</span></div><button id="mx">✕</button></div><div class="map"><div class="mapIn" style="height:${H}px">${h}</div></div><div class="mplay"><button id="mpl">▶ Lygis ${front}</button></div>`;
+  if(front<=S2)h+=`<div class="pin" style="left:${x(front)}px;top:${y(front)}px">🛒</div>`;
+  h+=`<div class="fog" style="height:${TOP+ROW}px">${maxL<S2?`☁️ Toliau – dar ${S2-maxL} ${plural(S2-maxL,'lygis','lygiai','lygių')} ir antras sezonas`:'🎉 Toliau – antras sezonas!'}</div>`;
+  mapShow(h,H,all,front)}
+/* antras sezonas: kas 10 lygių – kita tema; rodoma apie 100 paskutinių lygių, senesni – paspaudus */
+function renderMap2(){const front=Math.min(unlocked,MAXL),top0=Math.max(front,isS2(level)?level:S2+1),hi=Math.min(MAXL,Math.ceil((top0+(testMode?70:12)-S2)/10)*10+S2),lo=MAPLO||(MAPLO=Math.max(S2+1,Math.floor((top0-S2-1)/10)*10+S2+1-90));
+  const ROW=96,GAP=96,TOP=150,BOT=lo>S2+1?330:250,Wd=Math.min(480,innerWidth),amp=Wd*.27,bl=L=>Math.floor((L-S2-1)/10),bm=bl(hi);
+  const y=L=>TOP+(hi-L)*ROW+(bm-bl(L))*GAP,x=L=>Wd/2+Math.sin(L*.78)*amp,H=y(lo)+BOT,cl=L=>Math.max(lo,Math.min(hi,L)),P=L=>[x(cl(L)),y(cl(L))];
+  let h='',all=0;for(const k in best)all+=best[k]||0;
+  for(let b=bl(lo);b<=bm;b++){const a=b*10+S2+1,z=Math.min(a+9,hi),w=theme2(a),I=s2Of(a),top=b===bm?0:y(z)-(ROW+GAP)/2,bot=a<=lo?H:y(a)+(ROW+GAP)/2;let d='',deco='';
+    for(let L=Math.max(lo,a-1);L<Math.min(hi,z+1);L++){const p0=P(L-1),p1=P(L),p2=P(L+1),p3=P(L+2),f=v=>v.toFixed(1);if(!d)d=`M${f(p1[0])},${f(p1[1]-top)}`;
+      d+=` C${f(p1[0]+(p2[0]-p0[0])/6)},${f(p1[1]+(p2[1]-p0[1])/6-top)} ${f(p2[0]-(p3[0]-p1[0])/6)},${f(p2[1]-(p3[1]-p1[1])/6-top)} ${f(p2[0])},${f(p2[1]-top)}`}
+    const r=rng(b*131+77);for(let L=a;L<=z;L+=2){const side=Math.sin(L*.78)>0?-1:1;deco+=`<span class="deco" style="left:${Wd/2+side*amp*1.15-15+(r()-.5)*26}px;top:${y(L)-top-16+(r()-.5)*30}px">${w.items[Math.floor(r()*Math.min(20,w.items.length))]}</span>`}
+    h+=`<div class="stg s${wIdx(w)}" style="top:${top}px;height:${bot-top}px"><svg><path d="${d}" stroke="rgba(0,0,0,.22)" stroke-width="28" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#fff7e0" stroke-width="20" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#f59e0b" stroke-width="4" stroke-dasharray="1 13" fill="none" stroke-linecap="round"/></svg>${deco}</div>`;
+    h+=`<div class="stgT" style="top:${y(a)+(ROW+GAP)/2}px">${w.emoji} ${w.name} · ${a}–${a+9}<small>${I.feat.map(m=>skOf(w,m).join(' ')).join(' + ')}</small></div>`}
+  for(let L=lo;L<=hi;L++){const kd=kindOf(L),st=best[L]||0,ks={boss:'🔥',big:'👑',sprint:'⚡',puzzle:'🧠',prize:'🎁'}[kd];
+    h+=`<button class="nd s2${kd!=='n'?' '+kd:''}${playable(L)?'':' lock'}${L===front?' cur':''}" data-l="${L}" style="left:${x(L)}px;top:${y(L)}px">${L}${ks?`<span class="ks">${ks}</span>`:''}${st?`<span class="st">${'★'.repeat(st)}<u>${'★'.repeat(4-st)}</u></span>`:''}</button>`}
+  if(front>S2)h+=`<div class="pin" style="left:${x(front)}px;top:${y(front)}px">🛒</div>`;
+  h+=`<div class="fog" style="height:${TOP+ROW}px">☁️ Toliau – dar daug naujų derinių</div>`;
+  if(lo>S2+1)h+=`<button class="mold" id="mold" style="top:${H-170}px">⬇️ Ankstesni lygiai</button>`;
+  mapShow(h,H,all,front);if($('mold'))$('mold').onclick=()=>{const m=$('menu').querySelector('.map'),was=m.scrollTop;MAPLO=Math.max(S2+1,lo-200);renderMap2();$('menu').querySelector('.map').scrollTop=was}}
+function mapShow(h,H,all,front){const two=unlocked>S2||testMode;
+  $('menu').innerHTML=`<div class="mtop"><b>🗺️ Žemėlapis</b><div class="sp"><span>⭐ ${all}</span><span>🪙 ${COINS}</span></div><button id="mx">✕</button></div>${two?`<div class="mtabs">${[1,2].map(n=>`<button data-se="${n}" class="${MAPSE===n?'on':''}">${n} sezonas</button>`).join('')}</div>`:''}<div class="map"><div class="mapIn" style="height:${H}px">${h}</div></div><div class="mplay"><button id="mpl">▶ Lygis ${front}</button></div>`;
+  $('menu').querySelectorAll('.mtabs button').forEach(b=>b.onclick=()=>{MAPSE=+b.dataset.se;sfx('click');renderMap();mapScroll()});
   $('mx').onclick=()=>{$('menu').classList.remove('show');if(game&&game.status!=='play')afterFinished()};$('mpl').onclick=()=>pickLevel(front);
   $('menu').querySelectorAll('.nd').forEach(b=>b.onclick=()=>{const L=+b.dataset.l;if(playable(L))pickLevel(L);else{b.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'none'}],{duration:250});sfx('locked');buzz([12,40,12]);toast('🔒 Lygis dar užrakintas','Pirmiausia įveik ankstesnius lygius')}});
 }
 /* ===================== DIENOS IŠŠŪKIS ===================== */
 var DAILY={on:false,L:0};
 const dayNo=()=>{const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/864e5)};
-function dailyLevel(day=dayNo()){const h=Math.abs(Math.imul(day^0x5bd1e995,0x27d4eb2d)>>>0),top=Math.max(16,Math.min(unlocked,MAXL)+10);return 6+h%(top-5)}   // pagal pasiektą lygį, šiek tiek į priekį
+function dailyLevel(day=dayNo()){const h=Math.abs(Math.imul(day^0x5bd1e995,0x27d4eb2d)>>>0),top=Math.max(16,Math.min(unlocked,MAXL)+10);const L=6+h%(top-5);
+  if(L<=S2)return L;const x=Math.min(L,unlocked-1);if(x<=S2)return S2-h%60;return kindOf(x)==='prize'?x-1:x}   // pagal pasiektą lygį, šiek tiek į priekį; antro sezono – tik jau įveiktas ir ne prizinis
 function dailyState(){return store.get('prekes.daily',{})}
 function dailyDone(){return dailyState().d===dayNo()}
 function startDaily(){HOME.on=false;$('home').classList.remove('show');DAILY.on=true;DAILY.L=dailyLevel();newGame(DAILY.L,false,'daily');if(dailyDone())setTimeout(()=>toast('📅 Šiandien jau įveikta','Žaidi dėl smagumo'),2300)}
@@ -1414,6 +1821,18 @@ const ACH=[
  {id:'alb50',ic:'📒',n:'Kolekcionierius',d:'Surink 50 prekių į kolekciją',k:'album',t:50,r:40},
  {id:'alb178',ic:'📚',n:'Visa parduotuvė',d:'Surink visas 178 prekes',k:'album',t:178,r:300},
  {id:'ord50',ic:'🧾',n:'Užsakymų meistras',d:'Įvykdyk 50 užsakymų',k:'orders',t:50,r:40},
+ {id:'lv500',ic:'🏪',n:'Prekybos magnatas',d:'Įveik 500 skirtingų lygių',k:'lv',t:500,r:150},
+ {id:'lv1000',ic:'🏆',n:'Tūkstantukas',d:'Įveik 1000 skirtingų lygių',k:'lv',t:1000,r:300},
+ {id:'s2_10',ic:'🧺',n:'Naujas sezonas',d:'Įveik 10 antro sezono lygių',k:'s2',t:10,r:50},
+ {id:'s2_60',ic:'🎓',n:'Šeši iššūkiai',d:'Įveik 60 antro sezono lygių',k:'s2',t:60,r:120},
+ {id:'s2_200',ic:'🚀',n:'Tolimas maršrutas',d:'Įveik 200 antro sezono lygių',k:'s2',t:200,r:200},
+ {id:'cat20',ic:'🐈',n:'Katino draugas',d:'Įveik 20 lygių su katinu',k:'cat',t:20,r:60},
+ {id:'night10',ic:'🔦',n:'Naktinė pamaina',d:'Įveik 10 lygių be elektros',k:'night',t:10,r:60},
+ {id:'joker15',ic:JOKER,n:'Laiminga korta',d:'Panaudok džokerį 15 kartų',k:'joker',t:15,r:50},
+ {id:'sprint10',ic:'⚡',n:'Sprinteris',d:'Įveik 10 sprintų',k:'sprint',t:10,r:60},
+ {id:'puzzle10',ic:'🧠',n:'Galvočius',d:'Įveik 10 galvosūkių',k:'puzzle',t:10,r:60},
+ {id:'prize14',ic:'🎁',n:'Greitos rankos',d:'Priziniame lygyje sudėk 14 trejetų',k:'prize',t:14,r:60},
+ {id:'alb2',ic:'🧳',n:'Kelionių lobiai',d:'Surink visas 60 antro sezono prekių',k:'alb2',t:60,r:200},
  {id:'adv24',ic:'🎄',n:'Advento kalendorius',d:'Atidaryk visas 24 dureles',k:'adv',t:24,r:200},
 ];
 function achStats(){const s=store.get('prekes.ach',{c:{},got:{}});s.c=s.c||{};s.got=s.got||{};return s}
@@ -1421,9 +1840,10 @@ function achVal(k,s){let v=0;
   if(k==='lv')return Object.keys(best).filter(l=>best[l]>0).length;
   if(k==='s4')return Object.keys(best).filter(l=>best[l]>=4).length;
   if(k==='stars'){for(const l in best)v+=best[l]||0;return v}
-  if(k==='boss')return Object.keys(best).filter(l=>best[l]>0&&kindOf(+l)!=='n').length;
-  if(k==='world')return Object.keys(best).filter(l=>best[l]>0&&qOf(+l)===STAGE).length;
+  if(k==='boss')return Object.keys(best).filter(l=>best[l]>0&&kindOf(+l)[0]==='b').length;
+  if(k==='world')return Object.keys(best).filter(l=>best[l]>0&&+l<=S2&&qOf(+l)===STAGE).length;
   if(k==='album')return ALL_GOODS.filter(x=>ALBUM[x]).length;
+  if(k==='alb2')return NEW_GOODS.filter(x=>ALBUM[x]).length;
   if(k==='adv')return Object.keys(advState()).length;
   return s.c[k]||0}
 function achAdd(k,n){if(tmOn())return;const s=achStats();s.c[k]=(s.c[k]||0)+n;store.set('prekes.ach',s);achCheck()}
@@ -1438,7 +1858,7 @@ function openAch(back){const s=achStats(),n=ACH.filter(a=>s.got[a.id]).length;
     return `<div class="acha${got?' got':''}"><b>${a.ic}</b><div><strong>${a.n}</strong><span>${a.d}</span>${got?'':`<i><u style="width:${v/a.t*100}%"></u></i><small>${v} / ${a.t}</small>`}</div><em>${got?'✅':'🪙 '+a.r}</em></div>`}).join('')}</div><button id="ab">← Atgal</button>`);
   $('ab').onclick=()=>back?back():closeCard()}
 /* ===================== PREKIŲ KOLEKCIJA ===================== */
-function openAlbum(back){const n=Object.keys(ALBUM).length,TOT=ALL_GOODS.length+XMAS.items.length;
+function openAlbum(back){const n=Object.keys(ALBUM).length,TOT=ALB_ALL;
   showCard(`<div class="ribbon">Kolekcija</div><p>Surinkta <b>${n}</b> iš ${TOT} prekių. Prekė patenka į kolekciją, kai pirmą kartą išvalai jos trejetą. Už visą grupę – 🪙 100.</p>
     <div class="alb">${CATS.map(([k,ic,nm])=>{const L=CATL(k),have=L.filter(x=>ALBUM[x]).length;return `<div class="${have===L.length?'done':''}"><h3>${ic} ${nm}<small>${have===L.length?'✅ ':''}${have}/${L.length}</small></h3><div class="ag">${L.map(x=>`<i class="${ALBUM[x]?'':'no'}">${x}</i>`).join('')}</div></div>`}).join('')}</div>
     <button id="alx">${back?'← Atgal':'Uždaryti'}</button>`);
@@ -1483,12 +1903,12 @@ function showHome(){HOME.on=true;handHide();if(curWorld)setBg(curWorld);let tot=
   $('home').innerHTML=`${fl}<div class="htop"><span>⭐ ${tot}</span><span>🪙 ${COINS}</span></div><div class="hm">
     <div class="hlogo"><div>${[0,1,2].map(()=>`<span>${logo}</span>`).join('')}</div><i></i></div>
     <h1>Prekių<span>rūšiuotojas</span></h1>
-    <p class="hst">${w.emoji} ${w.name} · Etapas ${cyc(front)+1}</p>
+    <p class="hst">${w.emoji} ${w.name} · ${isS2(front)?'2 sezonas':'Etapas '+(cyc(front)+1)}</p>
     ${run?`<button class="big" id="hpl">▶ Tęsti<small>${game.daily?'Dienos iššūkis':game.event?'Durelės '+game.event:'Lygis '+level} · nebaigtas</small></button>`:`<button class="big" id="hpl">▶ Žaisti<small>Lygis ${front}</small></button>`}
     <div class="hchips">${STREAK>0?`<span>🔥 Serija ${STREAK}</span>`:''}<span>🎁 <span class="cb"><i style="width:${CHEST/5*100}%"></i></span> ${CHEST}/5</span></div>
     ${advTile()}<div class="tiles"><button id="hdl" class="${dailyDone()?'':'hot'}"><b>📅</b>Dienos iššūkis<small>${dailyDone()?'✅ Šiandien įveikta':'Laukia prizas 🪙'}</small></button>
       <button id="hlv"><b>🗺️</b>Žemėlapis<small>⭐ ${tot}</small></button>
-      <button id="hal"><b>📒</b>Kolekcija<small>${al}/${ALL_GOODS.length+XMAS.items.length}</small></button>
+      <button id="hal"><b>📒</b>Kolekcija<small>${al}/${ALB_ALL}</small></button>
       <button id="hac"><b>🏆</b>Pasiekimai<small>${got}/${ACH.length}</small></button></div>
     <button id="hst">⚙️ Nustatymai</button><div class="ver">Versija ${VERSION}</div></div>`;$('home').classList.add('show');
   $('hpl').onclick=()=>{auInit();if(run){hideHome(true);render();toast('▶ Tęsiam',game.daily?'Dienos iššūkis':game.event?'Durelės '+game.event:'Lygis '+level);return}
